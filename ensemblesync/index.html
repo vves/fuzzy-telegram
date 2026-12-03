@@ -126,6 +126,12 @@
   .install ol { padding-left: 24px; max-width: 48em; }
   .install li { padding: 5px 0; }
   .install p { max-width: 48em; color: var(--ink-2); margin-top: 14px; }
+  .ios-qr { display: flex; align-items: center; gap: 16px; margin-top: 24px; }
+  .ios-qr[hidden] { display: none; }
+  .ios-qr img { display: block; border-radius: 8px; }
+  .ios-qr p { max-width: 16em; color: var(--ink-2); font-size: 14px; }
+  .ios-qr strong { display: block; color: var(--ink); margin-bottom: 4px; }
+  .final .ios-qr { justify-content: center; text-align: left; }
   .badge-note { font-size: 13px; color: var(--muted); }
 
   /* ---------- Phone mockup (pure CSS/SVG placeholder — SWAP with real screenshot) ---------- */
@@ -309,6 +315,10 @@
         <span class="badge-note">iPhone via the App Store · Android beta via Google Play</span>
       </div>
       <p class="android-help"><a href="#android-install">How to install on Android</a></p>
+      <div class="ios-qr" hidden>
+        <a href="https://apps.apple.com/us/app/lineup-sync/id6767738993" aria-label="Open the iOS App Store download page"><img src="/assets/app-store-qr.png" width="164" height="164" alt="QR code linking to the app on the iOS App Store" loading="lazy" /></a>
+        <p><strong>Download on your iPhone</strong>Scan with your iPhone camera to open the App Store.</p>
+      </div>
     </div>
 
     <!-- Phone mockup placeholder — SWAP .screen contents with a real screenshot <img> -->
@@ -525,6 +535,10 @@
         <a class="android-download" href="https://play.google.com/apps/testing/com.lineupsync.app">Join Android beta on Google Play</a>
     </div>
     <p class="android-help"><a href="#android-install">Android installation instructions</a></p>
+      <div class="ios-qr" hidden>
+        <a href="https://apps.apple.com/us/app/lineup-sync/id6767738993" aria-label="Open the iOS App Store download page"><img src="/assets/app-store-qr.png" width="164" height="164" alt="QR code linking to the app on the iOS App Store" loading="lazy" /></a>
+        <p><strong>Download on your iPhone</strong>Scan with your iPhone camera to open the App Store.</p>
+      </div>
   </div>
 </section>
 
@@ -547,5 +561,13 @@
   </div>
 </footer>
 
+<script>
+  // iPadOS can identify as a Mac; touch support distinguishes it from desktop Macs.
+  const isIOS = /iPad|iPhone|iPod/.test(navigator.userAgent) ||
+    (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
+  if (!isIOS) {
+    document.querySelectorAll('.ios-qr').forEach((element) => { element.hidden = false; });
+  }
+</script>
 </body>
 </html>
