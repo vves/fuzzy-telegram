@@ -1,80 +1,77 @@
 <!doctype html>
 <html lang="en">
-	<head>
-		<meta charset="UTF-8" />
-		<meta name="viewport" content="width=device-width, initial-scale=1.0" />
-		<title>TakeLight | Studio Recording Lighting for macOS</title>
-		<meta
-			name="description"
-			content="TakeLight is a macOS menu bar app that turns Philips Hue into a modern recording light, driven by DAW arm and record signals."
-		/>
-		<link rel="stylesheet" href="./styles.css" />
-	</head>
-	<body class="takelight-home">
-		<div class="container">
-			<header class="topbar">
-				<div class="brand">TakeLight<small>by Cello Hill</small></div>
-				<div class="pill">macOS Menu Bar App</div>
-			</header>
-
-			<section class="hero" id="top">
-				<div>
-					<div class="kicker">Modern Recording Light</div>
-					<h1>A recording light for the DAW era.</h1>
-					<p class="subhead">
-						TakeLight turns Philips Hue into a studio recording light that responds to your
-						DAW. Arm a track or hit record, and your selected lights update automatically.
-						It is the classic door-light concept, rebuilt for modern home and project
-						studios.
-					</p>
-					<div class="cta-row">
-						<a class="btn btn-primary" href="#availability">Get TakeLight</a>
-						<a class="btn btn-secondary" href="./daw/index.html">Setup Guides</a>
-						<a class="btn btn-secondary" href="./privacy.html">Privacy Policy</a>
-					</div>
-				</div>
-
-				<aside class="card hero-card">
-					<h3>Designed for Real Sessions</h3>
-					<ul class="feature-list">
-						<li><strong>Menu Bar Native</strong><br />Fast controls without stealing screen space.</li>
-						<li><strong>Hue Pairing Built In</strong><br />Discover, pair, and select lights directly in-app.</li>
-						<li><strong>DAW Status to Light</strong><br />Use DAW arm and record signals to drive your recording light automatically.</li>
-					</ul>
-				</aside>
-			</section>
-
-			<section class="section" id="how">
-				<div class="grid-2">
-					<article class="card panel">
-						<h3>How TakeLight Works</h3>
-						<p>
-							TakeLight runs in the macOS menu bar and watches your configured DAW and
-							MIDI signals. When armed or recording status changes, TakeLight updates your
-							selected Hue lights in real time.
-						</p>
-						<p>
-							That gives you a clear "recording armed" and "recording in progress" signal in other rooms, helping
-							reduce interruptions during takes.  No more guessing if the 'tape' is rolling!
-						</p>
-					</article>
-
-					<article class="card panel">
-						<h3>Current Feature Set</h3>
-						<ul>
-							<li>Automatic Hue Bridge discovery plus manual host entry fallback</li>
-							<li>Bridge pairing flow and persistent local bridge credentials</li>
-							<li>Selectable light targets (single room or multiple lights)</li>
-							<li>CoreMIDI-driven DAW status mapping and local light automation</li>
-						</ul>
-					</article>
-				</div>
-			</section>
-
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>TakeLight | Automatic Hue Recording &amp; On Air Light for Mac</title>
+  <meta name="description" content="Turn Philips Hue into an automatic recording light for your Mac studio. Replace a manual on air light with DAW-driven signals. Requires a Hue Bridge." />
+  <link rel="canonical" href="https://www.cellohill.com/takelight/" />
+  <meta property="og:type" content="website" />
+  <meta property="og:site_name" content="TakeLight by Cello Hill" />
+  <meta property="og:url" content="https://www.cellohill.com/takelight/" />
+  <meta property="og:title" content="Skip the manual ‘On Air’ sign. Meet TakeLight." />
+  <meta property="og:description" content="Turn Philips Hue lights into an automatic recording indicator. Blue when armed. Red when recording. Built for Mac studios." />
+  <meta name="twitter:card" content="summary" />
+  <meta name="twitter:title" content="TakeLight | Automatic Hue Recording &amp; On Air Light for Mac" />
+  <meta name="twitter:description" content="Your DAW hits record. Your Hue lights tell the room. An automatic recording light for your Mac studio." />
+  <link rel="stylesheet" href="./styles.css" />
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "SoftwareApplication", "@id": "https://www.cellohill.com/takelight/#app", "name": "TakeLight", "url": "https://www.cellohill.com/takelight/", "description": "TakeLight is a macOS menu bar app that turns Philips Hue lights into an automatic recording light for your studio. Use it as an on air light driven by DAW record-ready and recording signals. Requires a Hue Bridge and compatible lights.", "applicationCategory": "MultimediaApplication", "operatingSystem": "macOS 14.0 or later", "downloadUrl": "https://apps.apple.com/us/app/takelight/id6777581368?mt=12", "publisher": {"@type": "Organization", "name": "Cello Hill", "url": "https://www.cellohill.com/"}}</script>
+</head>
+<body class="takelight-home">
+  <a class="skip-link" href="#main">Skip to content</a>
+  <div class="container">
+    <header class="topbar">
+      <a class="brand" href="./">TakeLight<small>by Cello Hill</small></a>
+      <nav class="site-nav" aria-label="Main navigation"><a href="#how">How it works</a><a href="./daw/index.html">Setup guides</a><a href="#faq">FAQ</a></nav>
+    </header>
+    <main id="main">
+      <section class="hero" aria-labelledby="hero-title">
+        <div>
+          <div class="kicker">Automatic recording light for Mac</div>
+          <h1 id="hero-title">Skip the manual ‘On Air’ sign.</h1>
+          <p class="hero-tagline">Turn any Philips Hue bulb into an automatic recording indicator.</p>
+          <p class="subhead">Stay in the take. TakeLight connects your DAW to your Hue lights so the people around you know when you’re ready to record—and when you’re rolling.</p>
+          <div class="cta-row"><a class="btn btn-primary" href="https://apps.apple.com/us/app/takelight/id6777581368?mt=12">Download on the Mac App Store</a><a class="btn btn-secondary" href="./daw/index.html">Check your DAW setup</a></div>
+          <p class="requirements">macOS 14 or later · Hue Bridge required · Use color-capable Hue lights for blue/red signals.</p>
+          <p class="trial-note">10-day trial. One-time Lifetime Hue Unlock. No subscription.</p>
+        </div>
+        <aside class="card hero-card" aria-labelledby="signal-title">
+          <h2 id="signal-title">Your session, at a glance.</h2>
+          <p class="muted">Your selected Hue lights follow your DAW after setup.</p>
+          <ul class="feature-list light-states">
+            <li class="state-armed"><strong>Blue: ready to record</strong><br />Arm a track. Give everyone a heads-up.</li>
+            <li class="state-recording"><strong>Red: recording</strong><br />Hit record. Let the room know you’re rolling.</li>
+            <li><strong>Disarmed: back to normal</strong><br />Finish the take and disarm. TakeLight restores your previous lighting.</li>
+          </ul>
+          <p class="muted">Stop while still armed, and the lights return to blue.</p>
+        </aside>
+      </section>
+      <section class="section" id="how" aria-labelledby="how-title">
+        <h2 id="how-title">Set it up once. Let the lights do the talking.</h2>
+        <p class="section-intro">TakeLight is a macOS menu bar app that turns Philips Hue lights into an automatic recording light. Use it as your studio’s on air light, driven by your DAW’s record-ready and recording signals.</p>
+        <ol class="setup-steps">
+          <li class="card panel"><h3>Pair your Hue Bridge</h3><p>Find your bridge in TakeLight, press its link button, and select the lights you want to use.</p></li>
+          <li class="card panel"><h3>Connect your DAW</h3><p>Follow the guide for your DAW to send recording status to TakeLight.</p></li>
+          <li class="card panel"><h3>Focus on the performance</h3><p>Arm, record, stop, and disarm. Your lights follow along automatically.</p></li>
+        </ol>
+      </section>
+      <section class="section grid-2" aria-label="Studio benefits">
+        <article class="card panel"><h2>Make “give me one take” visible.</h2><p>A hallway lamp or a light outside your studio can tell family, housemates, and collaborators when you’re recording. Keep your attention on the performance with a signal they can see.</p></article>
+        <article class="card panel"><h2>Use the lights you already own.</h2><p>Choose one Hue bulb or several lights connected to your bridge. TakeLight stays in your Mac’s menu bar, with local MIDI-to-Hue automation over your network.</p></article>
+      </section>
+      <section class="section" id="compatibility" aria-labelledby="compatibility-title">
+        <h2 id="compatibility-title">Start with a verified DAW setup.</h2>
+        <p class="section-intro">Logic Pro and LUNA have verified arm, disarm, record, and stop workflows. Other DAWs need their own compatible control-surface setup.</p>
+        <div class="grid-2">
+          <article class="card panel"><h3>Logic Pro</h3><p>Use Apple’s built-in Recording Light profile. No custom script required.</p><a href="./daw/logic-pro.html">Set up a Logic Pro recording light</a></article>
+          <article class="card panel"><h3>LUNA</h3><p>Connect through Mackie Control (MCU) with the verified MIDI port routing.</p><a href="./daw/luna.html">Set up a LUNA recording light</a></article>
+        </div>
+        <p class="muted">Fender Studio Pro has a setup reference awaiting hardware verification. Ableton Live and Pro Tools guides are in preparation. <a href="./daw/index.html">See all DAW setup details</a>.</p>
+      </section>
 			<section class="section" id="compatible-lights">
 				<article class="card hardware-panel">
 					<div>
-						<h3>Need Hue lights for your studio?</h3>
+						<h2>Need Hue lights for your studio?</h2>
 						<p class="muted">
 							TakeLight works with Philips Hue lights paired through your Hue Bridge.
 							These Amazon links point to Hue options that fit a simple recording-light
@@ -92,56 +89,25 @@
 				</article>
 			</section>
 
-			<section class="section" id="roadmap">
-				<article class="card roadmap">
-					<h3>Roadmap</h3>
-					<p class="muted">
-						TakeLight is intentionally focused today on local MIDI-to-Hue studio
-						automation. Next milestones expand ecosystem support while keeping the
-						local-first philosophy.
-					</p>
-					<div class="badge-row">
-						<span class="badge">Coming soon: Govee WiFi and Bluetooth Light support</span>
-					</div>
-					<p class="muted">
-						Exact same functionality as Hue, but for Govee WiFi and Bluetooth lights.</p>
-				</article>
-			</section>
 
-			<section class="section" id="availability">
-				<div class="grid-2">
-					<article class="card cta-panel">
-						<h3>Availability</h3>
-						<p class="muted">
-							TakeLight is built for macOS studios and currently distributed through
-							App Store delivery workflows.
-						</p>
-						<div class="cta-row">
-							<!-- <a class="btn btn-primary" href="https://tally.so/r/Y59Vj5" target="_blank" rel="noopener noreferrer">Request Early Access</a> -->
-							<a class="btn btn-secondary" href="./privacy.html">Read Privacy Policy</a>
-						</div>
-					</article>
-					<article class="card cta-panel" id="contact">
-						<h3>Contact</h3>
-						<p class="muted">
-							Questions, support requests, or studio integration inquiries:
-						</p>
-						<p><a class="btn btn-secondary" href="https://tally.so/r/Y59Vj5" target="_blank" rel="noopener noreferrer">Contact</a></p>
-					</article>
-				</div>
-			</section>
-
-			<footer>
-				<div>© <span id="year"></span> Cello Hill. TakeLight.</div>
-				<p>Impact-Site-Verification: 5578fcb3-2ff2-41b4-8daf-ff48cf567a07</p>
-			</footer>
-		</div>
-
-		<script>
-			const yearEl = document.getElementById("year");
-			if (yearEl) {
-				yearEl.textContent = String(new Date().getFullYear());
-			}
-		</script>
-	</body>
+      <section class="section" id="faq" aria-labelledby="faq-title">
+        <h2 id="faq-title">Before your next take</h2>
+        <div class="faq-list">
+          <details open><summary>What do I need to use TakeLight?</summary><p>A Mac running macOS 14 or later, TakeLight, a Philips Hue Bridge, compatible Hue lights on the same local network, and a DAW configured to send recording status. Hue automation requires an active trial or Lifetime Hue Unlock.</p></details>
+          <details><summary>Does TakeLight work with any Philips Hue bulb?</summary><p>TakeLight controls compatible Philips Hue lights through a Hue Bridge. For the blue armed and red recording signals shown here, use color-capable bulbs or lamps. White-only lights cannot display those colors. Bluetooth-only pairing without a Hue Bridge is not supported.</p></details>
+          <details><summary>Can I use TakeLight as an automatic on air light?</summary><p>Yes—for recording in a supported DAW. After you pair your Hue Bridge and configure your DAW, TakeLight updates your selected lights from record-ready and recording signals. You don’t need to switch a sign on and off for each take. TakeLight follows DAW recording status; it does not detect live broadcasts or video calls.</p></details>
+          <details><summary>Which DAWs have been tested?</summary><p>Logic Pro 12.3.1 and LUNA 2.0.4.4457 were verified with two Hue lights on November 20, 2026. See the <a href="./daw/index.html">setup guides</a> for routing, requirements, and limitations. Other MCU-capable DAWs require verification.</p></details>
+          <details><summary>What happens when I stop recording?</summary><p>If a track stays armed, the lights return to blue. Disarm the track to restore your previous lighting after a short settling delay.</p></details>
+          <details><summary>Is TakeLight a subscription?</summary><p>No. TakeLight includes a 10-day trial of Hue automation, followed by a one-time Lifetime Hue Unlock through an in-app purchase. See the App Store and in-app purchase screen for current pricing.</p></details>
+          <details><summary>Can I use Govee lights?</summary><p>TakeLight currently supports Philips Hue through a Hue Bridge. Govee support is planned; it is not available in the current release.</p></details>
+        </div>
+      </section>
+      <section class="section" id="availability" aria-labelledby="download-title">
+        <article class="card cta-panel"><h2 id="download-title">Your next take deserves a clear signal.</h2><p class="muted">Try TakeLight in your own studio with a 10-day trial of Hue automation.</p><div class="cta-row"><a class="btn btn-primary" href="https://apps.apple.com/us/app/takelight/id6777581368?mt=12">Download on the Mac App Store</a><a class="btn btn-secondary" href="https://tally.so/r/Y59Vj5" target="_blank" rel="noopener noreferrer">Ask a setup question</a></div></article>
+      </section>
+    </main>
+    <footer><div>© <span id="year">2026</span> Cello Hill. TakeLight.</div><p><a href="./privacy.html">Privacy policy</a> · <a href="./daw/index.html">Setup guides</a> · <a href="https://tally.so/r/Y59Vj5">Contact</a></p><p>Impact-Site-Verification: 5578fcb3-2ff2-41b4-8daf-ff48cf567a07</p></footer>
+  </div>
+  <script>document.getElementById("year").textContent = String(new Date().getFullYear());</script>
+</body>
 </html>

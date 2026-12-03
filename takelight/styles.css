@@ -623,3 +623,28 @@ body.takelight-guide-detail .setup-table thead { background: var(--surface-stron
 body.takelight-guide-detail .setup-table tbody th { width: 52%; font-weight: 500; }
 body.takelight-guide-detail .guide-back { display: flex; flex-wrap: wrap; gap: 0.6rem; margin-top: 1.7rem; }
 body.takelight-guide-detail a:focus-visible { outline: 2px solid var(--brand); outline-offset: 3px; }
+
+/* Marketing homepage: scoped to keep existing setup guides intact. */
+body.takelight-home .site-nav { display: flex; flex-wrap: wrap; gap: 0.75rem 1.2rem; }
+body.takelight-home .site-nav a { text-underline-offset: 0.25em; }
+body.takelight-home .hero { grid-template-columns: minmax(0, 1.3fr) minmax(0, 1fr); align-items: start; }
+body.takelight-home .hero-tagline { font-size: clamp(1.3rem, 2.5vw, 1.65rem); line-height: 1.35; font-weight: 600; margin-bottom: 0; }
+body.takelight-home .requirements { color: var(--muted); font-size: 0.9rem; }
+body.takelight-home .trial-note { color: var(--accent); font-size: 0.95rem; }
+body.takelight-home h2 { font-size: 1.5rem; line-height: 1.25; margin-top: 0; }
+body.takelight-home .hero-card h2 { font-size: 1.3rem; }
+body.takelight-home h3 { font-size: 1.15rem; }
+body.takelight-home .muted { font-size: 1rem; }
+body.takelight-home .section-intro { max-width: 75ch; color: var(--muted); }
+body.takelight-home .setup-steps { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1rem; padding: 0; list-style: none; }
+body.takelight-home .light-states .state-armed { border-left: 4px solid #79b5ff; }
+body.takelight-home .light-states .state-recording { border-left: 4px solid #ff6242; }
+body.takelight-home .faq-list { display: grid; gap: 0.75rem; }
+body.takelight-home details { border: 1px solid var(--line); border-radius: 12px; padding: 1rem; background: var(--surface); }
+body.takelight-home summary { cursor: pointer; font-weight: 600; }
+body.takelight-home details p { color: var(--muted); max-width: 80ch; margin-bottom: 0; }
+body.takelight-home a:focus-visible, body.takelight-home summary:focus-visible { outline: 3px solid var(--accent); outline-offset: 4px; }
+body.takelight-home .skip-link { position: absolute; top: -100px; left: 1rem; z-index: 1; padding: 0.75rem 1rem; background: var(--surface); }
+body.takelight-home .skip-link:focus { top: 1rem; }
+@media (max-width: 860px) { body.takelight-home .hero, body.takelight-home .setup-steps { grid-template-columns: 1fr; } }
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
