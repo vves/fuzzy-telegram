@@ -7,15 +7,26 @@
   <meta name="description" content="Install and configure TakeLight for Logic Pro and LUNA, with a Fender Studio Pro MCU setup reference." />
   <link rel="stylesheet" href="../styles.css" />
   <link rel="canonical" href="https://www.cellohill.com/takelight/daw/" />
+  <link rel="icon" href="../assets/icon.png" type="image/png" sizes="64x64" />
 </head>
 <body class="takelight-guides">
-  <div class="container">
-    <header class="topbar">
-      <a class="brand" href="../index.html">TakeLight<small>by Cello Hill</small></a>
-      <div class="pill">DAW Setup Guides</div>
-    </header>
-    <main>
-<section class="hero"><div class="hero-card hero-main">
+  <a class="skip" href="#main">Skip to content</a>
+  <header class="header">
+    <div class="wrap">
+      <a class="brand" href="../index.html">
+        <span class="mark" aria-hidden="true"><i></i><i></i><i></i></span>
+        TakeLight
+      </a>
+      <nav aria-label="Main navigation">
+        <a href="../index.html#how">How it works</a>
+        <a href="../daw/index.html">Setup guides</a>
+        <a class="nav-download" href="../index.html#availability">Download</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main" class="wrap document">
+<section class="page-intro"><div>
 <div class="eyebrow">TakeLight 1.1.0+</div><h1>Set up TakeLight in your DAW.</h1>
 <p class="subhead">Install TakeLight, pair your Hue lights, then choose the connection mode for your DAW. Logic and LUNA guides include the routing and light workflow we tested.</p></div></section>
 <section class="panel setup-overview" id="before-you-start"><h2>Before you start</h2><p>Install TakeLight 1.1.0 or later on your Mac and launch it before opening your DAW. A Philips Hue Bridge and compatible lights must be on the same local network. Hue automation requires an active trial or Lifetime Hue Unlock.</p>
@@ -28,9 +39,19 @@
 <a class="guide-card" href="./ableton-live.html"><h2>Ableton Live</h2><p>Guide in preparation.</p></a>
 <a class="guide-card" href="./pro-tools.html"><h2>Pro Tools</h2><p>Guide in preparation.</p></a>
 </div></section>
-    </main>
-    <footer><div>(c) <span id="year"></span> Cello Hill. TakeLight.</div></footer>
-  </div>
+  </main>
+
+  <footer class="footer">
+    <div class="wrap">
+      <div>(c) <span id="year"></span> Cello Hill. TakeLight.</div>
+      <nav aria-label="Footer navigation">
+        <a href="../privacy.html">Privacy policy</a>
+        <a href="../daw/index.html">Setup guides</a>
+        <a href="https://tally.so/r/Y59Vj5">Contact</a>
+      </nav>
+    </div>
+  </footer>
+  <script src="../analytics.js" defer></script>
   <script>
     const yearEl = document.getElementById("year");
     if (yearEl) yearEl.textContent = String(new Date().getFullYear());

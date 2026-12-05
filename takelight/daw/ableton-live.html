@@ -8,14 +8,25 @@
 		<link rel="stylesheet" href="../styles.css" />
 	  <link rel="canonical" href="https://www.cellohill.com/takelight/daw/ableton-live.html" />
   <meta name="robots" content="noindex, follow" />
+  <link rel="icon" href="../assets/icon.png" type="image/png" sizes="64x64" />
 </head>
 	<body class="takelight-guide-detail">
-		<div class="container">
-			<header class="topbar">
-				<a class="brand" href="../index.html">TakeLight<small>by Cello Hill</small></a>
-				<div class="pill">Ableton Live Setup</div>
-			</header>
-			<main>
+  <a class="skip" href="#main">Skip to content</a>
+  <header class="header">
+    <div class="wrap">
+      <a class="brand" href="../index.html">
+        <span class="mark" aria-hidden="true"><i></i><i></i><i></i></span>
+        TakeLight
+      </a>
+      <nav aria-label="Main navigation">
+        <a href="../index.html#how">How it works</a>
+        <a href="../daw/index.html">Setup guides</a>
+        <a class="nav-download" href="../index.html#availability">Download</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main" class="wrap document">
 				<section class="panel guide-panel">
 					<h1>Ableton Live Setup Guide</h1>
 					<p class="muted">This is a placeholder page for the Ableton Live setup walkthrough.</p>
@@ -24,18 +35,26 @@
 						<li>Route MIDI/control signals so TakeLight can detect armed/record states.</li>
 						<li>Run a recording test and verify Hue transitions from TakeLight.</li>
 					</ol>
-					<p><a class="btn btn-secondary" href="./index.html">Back to all setup guides</a></p>
+					<p><a class="button secondary" href="./index.html">Back to all setup guides</a></p>
 				</section>
-			</main>
-			<footer>
-				<div>(c) <span id="year"></span> Cello Hill. TakeLight.</div>
-			</footer>
-		</div>
-		<script>
+  </main>
+
+  <footer class="footer">
+    <div class="wrap">
+      <div>(c) <span id="year"></span> Cello Hill. TakeLight.</div>
+      <nav aria-label="Footer navigation">
+        <a href="../privacy.html">Privacy policy</a>
+        <a href="../daw/index.html">Setup guides</a>
+        <a href="https://tally.so/r/Y59Vj5">Contact</a>
+      </nav>
+    </div>
+  </footer>
+  <script src="../analytics.js" defer></script>
+  <script>
 			const yearEl = document.getElementById("year");
 			if (yearEl) {
 				yearEl.textContent = String(new Date().getFullYear());
 			}
 		</script>
-	</body>
+</body>
 </html>

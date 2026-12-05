@@ -10,17 +10,27 @@
 		/>
 		<link rel="stylesheet" href="./styles.css" />
 	  <link rel="canonical" href="https://www.cellohill.com/takelight/privacy.html" />
+  <link rel="icon" href="./assets/icon.png" type="image/png" sizes="64x64" />
 </head>
 	<body class="takelight-privacy">
-		<div class="container">
-			<header class="topbar">
-				<a class="brand" href="./index.html">Cello Hill</a>
-				<div class="pill">TakeLight Privacy Policy</div>
-			</header>
+  <a class="skip" href="#main">Skip to content</a>
+  <header class="header">
+    <div class="wrap">
+      <a class="brand" href="./index.html">
+        <span class="mark" aria-hidden="true"><i></i><i></i><i></i></span>
+        TakeLight
+      </a>
+      <nav aria-label="Main navigation">
+        <a href="./index.html#how">How it works</a>
+        <a href="./daw/index.html">Setup guides</a>
+        <a class="nav-download" href="./index.html#availability">Download</a>
+      </nav>
+    </div>
+  </header>
 
-			<main>
-				<section class="hero">
-					<div class="hero-card hero-main">
+  <main id="main" class="wrap document">
+				<section class="page-intro privacy-intro">
+					<div class="hero-main">
 						<div class="eyebrow">macOS Menu Bar App</div>
 						<h1>TakeLight app Privacy</h1>
 						<p class="subhead">
@@ -36,7 +46,7 @@
 						</div>
 					</div>
 
-					<aside class="hero-side hero-card" aria-label="Privacy summary">
+					<aside class="hero-side" aria-label="Privacy summary">
 						<div class="summary-card">
 							<strong>Local-first operation</strong>
 							<p>
@@ -67,6 +77,7 @@
 					<a href="#network">Network Access</a>
 					<a href="#share">How We Share It</a>
 					<a href="#choices">Your Choices</a>
+					<a href="#website-analytics">Website Analytics</a>
 					<a href="#contact">Contact</a>
 				</nav>
 
@@ -218,6 +229,17 @@
 						</p>
 					</section>
 
+					<section class="panel" id="website-analytics">
+						<h2>Website Analytics</h2>
+						<p>
+							With your permission, the TakeLight website uses Google Analytics to measure page visits,
+							traffic sources, Mac App Store link clicks, and use of the recording demo.
+							Google Analytics uses cookies to measure visits. The site saves your analytics choice in
+							your browser. You can change it at any time through Analytics preferences in the footer.
+						</p>
+						<p><a href="https://policies.google.com/technologies/partner-sites">How Google uses data from partner sites</a></p>
+					</section>
+
 					<section class="panel contact-card" id="contact">
 						<h2>Contact Us</h2>
 						<p>
@@ -231,18 +253,24 @@
 						</p>
 					</section>
 				</div>
-			</main>
+  </main>
 
-			<footer>
-				<div>(c) <span id="year"></span> Cello Hill. TakeLight privacy policy.</div>
-			</footer>
-		</div>
-
-		<script>
+  <footer class="footer">
+    <div class="wrap">
+      <div>(c) <span id="year"></span> Cello Hill. TakeLight privacy policy.</div>
+      <nav aria-label="Footer navigation">
+        <a href="./privacy.html">Privacy policy</a>
+        <a href="./daw/index.html">Setup guides</a>
+        <a href="https://tally.so/r/Y59Vj5">Contact</a>
+      </nav>
+    </div>
+  </footer>
+  <script src="./analytics.js" defer></script>
+  <script>
 			const yearEl = document.getElementById("year");
 			if (yearEl) {
 				yearEl.textContent = String(new Date().getFullYear());
 			}
 		</script>
-	</body>
+</body>
 </html>
