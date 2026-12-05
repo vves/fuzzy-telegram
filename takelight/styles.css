@@ -10,7 +10,6 @@
   --deep: #1b1e36;
   --header: #f4f3fa;
   --header-line: #e5e2f0;
-  --mark: #35325b;
   --wash-left: #ccd9f7;
   --wash-right: #e3d6f5;
   --hero-base: #ebebfa;
@@ -71,19 +70,7 @@ main [id] { scroll-margin-top: 1rem; }
   text-decoration: none;
   white-space: nowrap;
 }
-.mark {
-  display: inline-flex;
-  justify-content: center;
-  align-items: center;
-  gap: 2px;
-  width: 29px;
-  height: 29px;
-  border-radius: 8px;
-  background: var(--mark);
-}
-.mark i { width: 2px; height: 8px; border-radius: 2px; background: #e9dfff; }
-.mark i:nth-child(2) { height: 14px; }
-.mark i:nth-child(3) { height: 11px; background: #ff999f; }
+.brand-icon { display: block; flex: none; }
 .header nav, .footer nav { display: flex; flex-wrap: wrap; gap: .45rem clamp(.9rem, 3vw, 1.8rem); align-items: center; }
 .header nav a, .footer a, .analytics-settings { font-size: .875rem; font-weight: 620; text-decoration: none; }
 .header nav a:hover, .footer a:hover, .analytics-settings:hover { text-decoration: underline; }
