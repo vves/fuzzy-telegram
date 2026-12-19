@@ -1,0 +1,129 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Automatic Recording Light Outside Your Studio | TakeLight</title>
+  <meta name="description" content="Set up a Philips Hue recording light outside your studio with TakeLight for Mac. Light placement, Hue Bridge pairing, and Logic Pro or LUNA setup." />
+  <link rel="canonical" href="https://www.cellohill.com/takelight/guides/automatic-recording-light/" />
+  <meta property="og:type" content="article" />
+  <meta property="og:site_name" content="TakeLight by Cello Hill" />
+  <meta property="og:title" content="An automatic recording light outside the studio | TakeLight" />
+  <meta property="og:description" content="Let people know when a take is actually running, not just when you’re working parts out. Here’s how to set up a Hue recording light with TakeLight." />
+  <meta property="og:url" content="https://www.cellohill.com/takelight/guides/automatic-recording-light/" />
+  <meta property="og:image" content="https://www.cellohill.com/takelight/assets/share-card.jpg" />
+  <meta property="og:image:alt" content="TakeLight by Cello Hill, an automatic recording light for Mac and Philips Hue." />
+  <meta name="twitter:card" content="summary_large_image" />
+  <link rel="stylesheet" href="/takelight/styles.css" />
+  <link rel="icon" href="/takelight/assets/icon.png" type="image/png" sizes="64x64" />
+</head>
+<body class="takelight-guide-detail">
+  <a class="skip" href="#main">Skip to content</a>
+  <header class="header">
+    <div class="wrap">
+      <a class="brand" href="/takelight/">
+        <img class="brand-icon" src="/takelight/assets/icon.png" alt="" width="32" height="32" />
+        TakeLight
+      </a>
+      <nav aria-label="Main navigation">
+        <a href="/takelight/#how">How it works</a>
+        <a href="/takelight/daw/">Setup guides</a>
+        <a class="nav-download" href="/takelight/#availability">Download</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main" class="wrap document">
+    <article class="panel guide-panel">
+      <h1>How to set up an automatic recording light outside your studio</h1>
+      <p class="guide-intro">I started TakeLight so my family would know when we were actually recording. Not just working parts out.</p>
+      <p>We can be in the studio for three hours and actually record less than half that time. No sense in everyone wondering for three hours if they’re being too noisy, or whether they can pop into the studio. Most of the time we’re still figuring things out.</p>
+      <p>A light outside the room gives them something to go by. When a take starts, it changes. Nobody in the studio has to remember to switch it on.</p>
+      <nav class="guide-nav" aria-label="On this page">
+        <a href="#what-you-need">What you need</a>
+        <a href="#placement">Where to put it</a>
+        <a href="#connect">Connect it</a>
+        <a href="#test">Try a take</a>
+        <a href="#questions">A few questions</a>
+      </nav>
+
+      <section id="what-you-need">
+        <h2>What you need</h2>
+        <ul>
+          <li>A Mac running macOS 14 or later.</li>
+          <li><a href="/takelight/">TakeLight</a>, with an active trial or Lifetime Hue Unlock.</li>
+          <li>A Philips Hue Bridge and a compatible Hue light. Use a color-capable light for the blue and red signals described here.</li>
+          <li>Logic Pro or LUNA, the DAWs with verified TakeLight setups.</li>
+        </ul>
+        <p>Your Mac and Hue Bridge need to be on the same local network. Bluetooth-only pairing won’t work for this setup. Govee support is coming soon; this guide covers Hue.</p>
+      </section>
+
+      <section id="placement">
+        <h2>Put the light where people will actually see it</h2>
+        <p>A light inside the studio doesn’t tell someone on the other side of a closed door much. Start with one outside the door, or in the hallway people walk through on their way in. A lamp in another room can work too, if that’s where people spend their time.</p>
+        <p>Before setting up any automation, close the studio door and check the light from outside. Can you see it in daylight? From the direction people approach? You don’t need to light up the house. You need a signal people notice.</p>
+        <p>Pick a light you can leave powered. If someone switches it off at the wall, TakeLight can’t change it. Start with one light and get that working before selecting more.</p>
+      </section>
+
+      <section id="connect">
+        <h2>Connect the light, then the DAW</h2>
+        <ol>
+          <li>Add the light to your Hue Bridge and make sure you can control it in the Hue app. Philips has <a href="https://www.philips-hue.com/en-us/support/connect-hue-product/bulbs-and-lamps">instructions for connecting Hue bulbs and lamps</a> if you need them.</li>
+          <li>Open TakeLight. Use <strong>Hue → Discovered Bridges</strong> to find your bridge, then press the bridge’s physical link button when prompted.</li>
+          <li>Choose the light in TakeLight’s Hue selection menu.</li>
+          <li>Connect your DAW using the guide below. It needs to send its recording status to TakeLight.</li>
+        </ol>
+        <p>For <a href="/takelight/daw/logic-pro.html">Logic Pro, follow the Recording Light setup guide</a>. It uses Apple’s built-in Recording Light profile. You don’t need a custom script.</p>
+        <p>For <a href="/takelight/daw/luna.html">LUNA, follow the Mackie Control setup guide</a>. That guide has the port directions and controller settings.</p>
+        <p>The exact settings matter. Keep the DAW guide open while you do this rather than guessing at the MIDI ports.</p>
+      </section>
+
+      <section id="test">
+        <h2>Try it before the next session</h2>
+        <p>With the default colors, this is what you should see:</p>
+        <ol>
+          <li>Stopped and disarmed: your normal lighting.</li>
+          <li>Arm a track: blue. You’re ready to record, but a take isn’t running yet.</li>
+          <li>Start recording and let any count-in finish: red. Now you’re recording.</li>
+          <li>Stop with the track still armed: back to blue.</li>
+          <li>Disarm the track: your previous lighting returns after a short settling delay.</li>
+        </ol>
+        <p>Have someone watch from outside the studio while you run through that. The difference between armed and recording is the point. Blue doesn’t mean a take has started. Red does.</p>
+        <p>Tell people what you want those signals to mean. In particular, make it clear when it’s fine to come in. The light should remove the guessing, not leave everyone waiting outside for the whole session.</p>
+        <p>You can change the colors in TakeLight. If the light doesn’t respond, use the troubleshooting section in your DAW’s setup guide. Check the Hue connection and trial or unlock status too.</p>
+      </section>
+
+      <section id="questions">
+        <h2>A few questions</h2>
+        <h3>Is this an on-air light?</h3>
+        <p>That’s how you can use it: a visible recording indicator outside the room. TakeLight follows your DAW’s recording state. It doesn’t directly detect a live broadcast or video call.</p>
+        <h3>Does it listen to the microphone?</h3>
+        <p>The recording signal comes from the DAW, not the sound level. Working through a loud part doesn’t itself tell TakeLight that a take is running.</p>
+        <h3>What if the light stays blue after stopping?</h3>
+        <p>The track may still be armed. That’s different from recording. Disarm it to restore your previous lighting.</p>
+        <h3>Do I need lights in every room?</h3>
+        <p>No. Start with the place people check before coming in. You can select more Hue lights later if that helps.</p>
+      </section>
+
+      <section id="get-started">
+        <h2>Start with one light</h2>
+        <p>Put it where it helps. Get the arm, record, stop, and disarm signals working. Then let people know what the colors mean.</p>
+        <p><a href="/takelight/#availability">Try TakeLight for Mac</a>, or go straight to the <a href="/takelight/daw/">DAW setup guides</a>.</p>
+      </section>
+    </article>
+  </main>
+
+  <footer class="footer">
+    <div class="wrap">
+      <div>© <span id="year"></span> Cello Hill. TakeLight.</div>
+      <nav aria-label="Footer navigation">
+        <a href="/takelight/privacy.html">Privacy policy</a>
+        <a href="/takelight/daw/">Setup guides</a>
+        <a href="https://tally.so/r/Y59Vj5">Contact</a>
+      </nav>
+    </div>
+  </footer>
+  <script src="/takelight/analytics.js" defer></script>
+  <script>document.getElementById("year").textContent = String(new Date().getFullYear());</script>
+</body>
+</html>
