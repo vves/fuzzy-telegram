@@ -8,25 +8,18 @@
   <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; connect-src 'none'; base-uri 'none'; form-action 'none'">
   <title>EnsembleSync My Schedule Demo</title>
   <style>
-    :root { color-scheme: light dark; }
-    body { margin: 0; padding: 24px 12px; background: light-dark(#f4f4f5,#18181b); color: light-dark(#18181b,#fafafa); font: 15px/1.45 system-ui,sans-serif; }
-    .demo-intro { max-width: 420px; margin: 0 auto; }
-    .demo-intro h1 { margin: 0 0 5px; font-size: 20px; }
-    .demo-intro p { margin: 0; color: light-dark(#52525b,#c0c0c9); }
-    #es-quick-edit-mode-preview .cg-stage { min-height: 0; padding-inline: 0; }
+    :root { color-scheme:dark; }
+    body { margin:0; background:#09090b; }
+    [hidden] { display:none !important; }
   </style>
 </head>
 <body>
-  <div class="demo-intro">
-    <h1>EnsembleSync schedule demo</h1>
-    <p>Try Quick Edit or tap a red calendar icon. All availability and calendar events are sample data.</p>
-  </div>
 
 <style>
-#es-quick-edit-mode-preview { color-scheme: light dark; }
-#es-quick-edit-mode-preview, #es-quick-edit-mode-preview * { box-sizing:border-box; }
-#es-quick-edit-mode-preview .cg-stage { min-height: 0; padding: 14px 4px 18px; }
-#es-quick-edit-mode-preview .cg-phone {
+#es-approved-calendar-preview { color-scheme: light dark; }
+#es-approved-calendar-preview, #es-approved-calendar-preview * { box-sizing:border-box; }
+#es-approved-calendar-preview .cg-stage { min-height: 0; padding: 14px 4px 18px; }
+#es-approved-calendar-preview .cg-phone {
   --paper: light-dark(#fff,#09090b); --ink: light-dark(#18181b,#fafafa);
   --sub: light-dark(#52525b,#a1a1aa); --line: light-dark(#e4e4e7,#34343b);
   --soft: light-dark(#f4f4f5,#18181b); --brand: light-dark(#4f46e5,#a5b4fc);
@@ -37,194 +30,509 @@
   display:flex; flex-direction:column; color:var(--ink); background:var(--paper);
   border:1px solid var(--line); border-radius:25px; font: 14px/1.35 -apple-system,BlinkMacSystemFont,"Inter",sans-serif;
 }
-#es-quick-edit-mode-preview header { padding: 12px 15px 13px; border-bottom:1px solid var(--line); }
-#es-quick-edit-mode-preview .cg-statusbar { display:flex; justify-content:space-between; padding:2px 8px 13px; font-size:12px; font-weight:700; }
-#es-quick-edit-mode-preview .cg-phone h2 { margin:0 0 10px; color:var(--ink); line-height:1.15; font-size:21px; font-weight:700; }
-#es-quick-edit-mode-preview .cg-tools { display:grid; grid-template-columns: repeat(3,minmax(0,1fr)); gap:8px; }
-#es-quick-edit-mode-preview .cg-tool { min-height:37px; border:1px solid var(--line); border-radius:6px; display:flex; align-items:center; justify-content:center; gap:4px; font-size:10px; font-weight:650; white-space:nowrap; }
-#es-quick-edit-mode-preview .cg-tool.is-active { background:#4f46e5; color:white; border-color:#4f46e5; }
-#es-quick-edit-mode-preview main { padding:12px 15px 13px; flex:1; }
-#es-quick-edit-mode-preview .cg-week { font-size:14px; font-weight:700; }
-#es-quick-edit-mode-preview .cg-actions { display:flex; gap:14px; margin:5px 0 11px; font-size:11px; font-weight:650; color:var(--brand); }
-#es-quick-edit-mode-preview .cg-actions span:last-child { color:var(--sub); }
-#es-quick-edit-mode-preview .cg-grid { display:grid; grid-template-columns: 34px repeat(7,minmax(0,1fr)); gap:4px; }
-#es-quick-edit-mode-preview .cg-day, #es-quick-edit-mode-preview .cg-row { background:var(--soft); border-radius:5px; color:var(--sub); display:grid; place-content:center; text-align:center; font-size:10px; line-height:1.12; }
-#es-quick-edit-mode-preview .cg-day { min-height:29px; font-weight:600; }
-#es-quick-edit-mode-preview .cg-day small { font-size:10px; font-weight:400; }
-#es-quick-edit-mode-preview .cg-cell { display:grid; place-items:center; position:relative; min-width:0; min-height:37px; padding:0; border:1px solid transparent; border-radius:5px; overflow:hidden; background:var(--fill); color:var(--ink); font:inherit; }
-#es-quick-edit-mode-preview .cg-cell.cg-u { border-color:var(--line); }
-#es-quick-edit-mode-preview .cg-cell.is-default { background:color-mix(in srgb,var(--fill) 48%,var(--paper)); }
-#es-quick-edit-mode-preview .cg-cell.is-default::before, #es-quick-edit-mode-preview .cg-slash {
+#es-approved-calendar-preview header { padding: 12px 15px 13px; border-bottom:1px solid var(--line); }
+#es-approved-calendar-preview .cg-statusbar { display:flex; justify-content:space-between; padding:2px 8px 13px; font-size:12px; font-weight:700; }
+#es-approved-calendar-preview .cg-phone h2 { margin:0 0 10px; color:var(--ink); line-height:1.15; font-size:21px; font-weight:700; }
+#es-approved-calendar-preview .cg-tools { display:grid; grid-template-columns: repeat(3,minmax(0,1fr)); gap:8px; }
+#es-approved-calendar-preview .cg-tool { min-height:37px; border:1px solid var(--line); border-radius:6px; display:flex; align-items:center; justify-content:center; gap:4px; font-size:10px; font-weight:650; white-space:nowrap; }
+#es-approved-calendar-preview .cg-tool.is-active { background:#4f46e5; color:white; border-color:#4f46e5; }
+#es-approved-calendar-preview main { padding:12px 15px 13px; flex:1; }
+#es-approved-calendar-preview .cg-week { font-size:14px; font-weight:700; }
+#es-approved-calendar-preview .cg-actions { display:flex; gap:14px; margin:5px 0 11px; font-size:11px; font-weight:650; color:var(--brand); }
+#es-approved-calendar-preview .cg-actions span:last-child { color:var(--sub); }
+#es-approved-calendar-preview .cg-grid { display:grid; grid-template-columns: 34px repeat(7,minmax(0,1fr)); gap:4px; }
+#es-approved-calendar-preview .cg-day, #es-approved-calendar-preview .cg-row { background:var(--soft); border-radius:5px; color:var(--sub); display:grid; place-content:center; text-align:center; font-size:10px; line-height:1.12; }
+#es-approved-calendar-preview .cg-day { min-height:29px; font-weight:600; }
+#es-approved-calendar-preview .cg-day small { font-size:10px; font-weight:400; }
+#es-approved-calendar-preview .cg-cell { display:grid; place-items:center; position:relative; min-width:0; min-height:37px; padding:0; border:1px solid transparent; border-radius:5px; overflow:hidden; background:var(--fill); color:var(--ink); font:inherit; }
+#es-approved-calendar-preview .cg-cell.cg-u { border-color:var(--line); }
+#es-approved-calendar-preview .cg-cell.is-default::before, #es-approved-calendar-preview .cg-slash {
   background: linear-gradient(to top right, transparent 48%,var(--sub) 49%,var(--sub) 51%,transparent 52%);
 }
-#es-quick-edit-mode-preview .cg-cell.is-default::before { content:""; position:absolute; inset:0; opacity:.64; }
-#es-quick-edit-mode-preview .cg-cell[aria-pressed="true"] { outline:2px solid var(--ink); outline-offset:-2px; }
-#es-quick-edit-mode-preview .cg-cell:focus-visible { outline:2px solid var(--brand); outline-offset:1px; z-index:1; }
-#es-quick-edit-mode-preview .cg-badge {
+#es-approved-calendar-preview .cg-cell.is-default::before { content:""; position:absolute; inset:0; opacity:.64; }
+#es-approved-calendar-preview .cg-cell[aria-pressed="true"] { outline:2px solid var(--ink); outline-offset:-2px; }
+#es-approved-calendar-preview .cg-cell:focus-visible { outline:2px solid var(--brand); outline-offset:1px; z-index:1; }
+#es-approved-calendar-preview .cg-badge {
   position:relative; z-index:1; width:21px; height:20px; border-radius:5px;
   display:grid; place-items:center; background:var(--chip); color:var(--busy); border:1px solid currentColor;
 }
-#es-quick-edit-mode-preview .cg-calendar { display:inline-block; width:12px; height:11px; border:1.5px solid currentColor; border-radius:2px; position:relative; vertical-align:middle; }
-#es-quick-edit-mode-preview .cg-calendar::before { content:""; position:absolute; inset:2px 0 auto; border-top:1px solid currentColor; }
-#es-quick-edit-mode-preview .cg-calendar::after { content:""; position:absolute; top:-3px; left:2px; right:2px; height:4px; border-inline:1.5px solid currentColor; }
-#es-quick-edit-mode-preview .cg-legend { display:flex; gap:13px; flex-wrap:wrap; align-items:center; margin:9px 0; font-size:11px; color:var(--sub); }
-#es-quick-edit-mode-preview .cg-legend span { display:inline-flex; align-items:center; gap:5px; }
-#es-quick-edit-mode-preview .cg-legend .cg-key { width:13px; height:12px; display:inline-block; position:relative; color:var(--busy); }
-#es-quick-edit-mode-preview .cg-details { background:var(--soft); border-radius:8px; padding:8px 9px; font-size:11px; min-height:48px; }
-#es-quick-edit-mode-preview .cg-details strong { display:block; font-size:12px; margin-bottom:2px; }
-#es-quick-edit-mode-preview .cg-details span { color:var(--sub); }
-#es-quick-edit-mode-preview footer { display:flex; justify-content:space-around; align-items:center; gap:3px; border-top:1px solid var(--line); min-height:39px; color:var(--sub); font-size:10px; font-weight:650; }
-#es-quick-edit-mode-preview footer strong { color:var(--brand); }
+#es-approved-calendar-preview .cg-calendar { display:inline-block; width:12px; height:11px; border:1.5px solid currentColor; border-radius:2px; position:relative; vertical-align:middle; }
+#es-approved-calendar-preview .cg-calendar::before { content:""; position:absolute; inset:2px 0 auto; border-top:1px solid currentColor; }
+#es-approved-calendar-preview .cg-calendar::after { content:""; position:absolute; top:-3px; left:2px; right:2px; height:4px; border-inline:1.5px solid currentColor; }
+#es-approved-calendar-preview .cg-legend { display:flex; gap:13px; flex-wrap:wrap; align-items:center; margin:9px 0; font-size:11px; color:var(--sub); }
+#es-approved-calendar-preview .cg-legend span { display:inline-flex; align-items:center; gap:5px; }
+#es-approved-calendar-preview .cg-legend .cg-key { width:13px; height:12px; display:inline-block; position:relative; color:var(--busy); }
+#es-approved-calendar-preview .cg-details { background:var(--soft); border-radius:8px; padding:8px 9px; font-size:11px; min-height:48px; }
+#es-approved-calendar-preview .cg-details strong { display:block; font-size:12px; margin-bottom:2px; }
+#es-approved-calendar-preview .cg-details span { color:var(--sub); }
+#es-approved-calendar-preview footer { display:flex; justify-content:space-around; align-items:center; gap:3px; border-top:1px solid var(--line); min-height:39px; color:var(--sub); font-size:10px; font-weight:650; }
+#es-approved-calendar-preview footer strong { color:var(--brand); }
 @media (max-width: 360px) {
-  #es-quick-edit-mode-preview header, #es-quick-edit-mode-preview main { padding-inline:9px; }
-  #es-quick-edit-mode-preview .cg-grid { gap:3px; }
+  #es-approved-calendar-preview header, #es-approved-calendar-preview main { padding-inline:9px; }
+  #es-approved-calendar-preview .cg-grid { gap:3px; }
 }
-#es-quick-edit-mode-preview .cg-phone {
-  --available-fill: light-dark(#4ade80,#22c55e);
+#es-approved-calendar-preview .cg-phone {
+  --available-fill: light-dark(#22c55e,#22c55e);
   --available-ink: light-dark(#174831,#0b321c);
-  --maybe-fill: var(--paper);
+  --maybe-fill: light-dark(#facc15,#eab308);
   --maybe-ink: light-dark(#373c46,#e2e5eb);
-  --unavailable-fill: var(--paper);
-  --unavailable-ink: light-dark(#b42334,#fda4af);
+  --unavailable-fill: light-dark(#ef4444,#f06060);
+  --unavailable-ink: #340d13; --calendar-conflict: light-dark(#b42334,#fda4af);
   --unknown-fill: var(--maybe-fill);
   --unknown-ink: light-dark(#555b66,#b8bec8);
 }
-#es-quick-edit-mode-preview .cg-g { --fill:var(--available-fill); --mark:var(--available-ink); }
-#es-quick-edit-mode-preview .cg-y { --fill:var(--maybe-fill); --mark:var(--maybe-ink); }
-#es-quick-edit-mode-preview .cg-r { --fill:var(--unavailable-fill); --mark:var(--unavailable-ink); }
-#es-quick-edit-mode-preview .cg-u { --fill:var(--unknown-fill); --mark:var(--unknown-ink); }
-#es-quick-edit-mode-preview .cg-tool { color:var(--ink); background:var(--fill); }
-#es-quick-edit-mode-preview .cg-tool.is-active { color:var(--mark); background:var(--fill); border-color:var(--sub); box-shadow:inset 0 0 0 1px var(--paper); }
-#es-quick-edit-mode-preview .cg-cell { min-height:42px; }
-#es-quick-edit-mode-preview .cg-cell.cg-y { border-color:var(--line); }
-#es-quick-edit-mode-preview .cg-cell.is-default { background:var(--fill); }
-#es-quick-edit-mode-preview .cg-cell.is-default::before {
+#es-approved-calendar-preview .cg-g { --fill:var(--available-fill); --mark:var(--available-ink); }
+#es-approved-calendar-preview .cg-y { --fill:var(--maybe-fill); --mark:var(--maybe-ink); }
+#es-approved-calendar-preview .cg-r { --fill:var(--unavailable-fill); --mark:var(--unavailable-ink); }
+#es-approved-calendar-preview .cg-u { --fill:var(--unknown-fill); --mark:var(--unknown-ink); }
+#es-approved-calendar-preview .cg-tool { color:var(--ink); background:var(--fill); }
+#es-approved-calendar-preview .cg-tool.is-active { color:var(--mark); background:var(--fill); border-color:var(--sub); box-shadow:inset 0 0 0 1px var(--paper); }
+#es-approved-calendar-preview .cg-cell { min-height:42px; }
+#es-approved-calendar-preview .cg-cell.cg-y { border-color:var(--line); }
+#es-approved-calendar-preview .cg-cell.is-default::before {
   inset:auto auto 3px 3px; width:9px; height:9px; opacity:1;
   background:linear-gradient(to top right,transparent 40%,var(--mark) 43% 56%,transparent 60%);
 }
-#es-quick-edit-mode-preview .cg-cell[aria-pressed="true"], #es-quick-edit-mode-preview .cg-cell[data-example-selected="true"] { outline:2px solid var(--brand); outline-offset:-2px; }
-#es-quick-edit-mode-preview .cg-mark { font:700 17px/1 -apple-system,BlinkMacSystemFont,sans-serif; color:var(--mark); }
-#es-quick-edit-mode-preview .cg-tool .cg-mark { font-size:13px; }
-#es-quick-edit-mode-preview .cg-cell.has-calendar {
+#es-approved-calendar-preview .cg-cell[aria-pressed="true"], #es-approved-calendar-preview .cg-cell[data-example-selected="true"] { outline:2px solid var(--brand); outline-offset:-2px; }
+#es-approved-calendar-preview .cg-mark { font:700 17px/1 -apple-system,BlinkMacSystemFont,sans-serif; color:var(--mark); }
+#es-approved-calendar-preview .cg-tool .cg-mark { font-size:13px; }
+#es-approved-calendar-preview .cg-cell.has-calendar {
   display:flex; justify-content:center; align-items:center; gap:3px;
 }
-#es-quick-edit-mode-preview .cg-badge {
+#es-approved-calendar-preview .cg-badge {
   position:static; display:grid; place-items:center; flex:none;
-  width:15px; height:17px; border:0; border-radius:0; background:transparent; box-shadow:none; color:var(--unavailable-ink);
+  width:15px; height:17px; border:0; border-radius:0; background:transparent; box-shadow:none; color:var(--calendar-conflict);
 }
-#es-quick-edit-mode-preview .cg-badge .cg-calendar { width:15px; height:13px; }
-#es-quick-edit-mode-preview .cg-legend { gap:8px 13px; }
-#es-quick-edit-mode-preview .cg-legend .cg-mark { font-size:13px; }
+#es-approved-calendar-preview .cg-badge .cg-calendar { width:15px; height:13px; }
+#es-approved-calendar-preview .cg-legend { gap:8px 13px; }
+#es-approved-calendar-preview .cg-legend .cg-mark { font-size:13px; }
 
-#es-quick-edit-mode-preview .cg-cell.cg-r { border-color:var(--line); }
-#es-quick-edit-mode-preview .cg-cell.cg-r .cg-mark { font-size:21px; }
-#es-quick-edit-mode-preview .cg-details { min-height:56px; }
+#es-approved-calendar-preview .cg-cell.cg-r { border-color:var(--line); }
+#es-approved-calendar-preview .cg-cell.cg-r .cg-mark { font-size:21px; }
+#es-approved-calendar-preview .cg-details { min-height:56px; }
 
-#es-quick-edit-mode-preview .cg-phone { position:relative; }
-#es-quick-edit-mode-preview header { padding-bottom:4px; }
-#es-quick-edit-mode-preview .cg-legend { margin-bottom:16px; }
-#es-quick-edit-mode-preview .cg-legend .cg-pref { width:11px; height:11px; border-radius:3px; background:var(--available-fill); }
-#es-quick-edit-mode-preview .cg-cell.cg-y .cg-mark { display:none; }
-#es-quick-edit-mode-preview .cg-cell.cg-y { background:var(--paper); }
-#es-quick-edit-mode-preview .cg-cell { min-height:44px; }
-#es-quick-edit-mode-preview .cg-nudge { font-size:12px; color:var(--sub); margin:7px 0 5px; }
-#es-quick-edit-mode-preview .cg-sheet {
+#es-approved-calendar-preview .cg-phone { position:relative; }
+#es-approved-calendar-preview header { padding-bottom:4px; }
+#es-approved-calendar-preview .cg-legend { margin-bottom:16px; }
+#es-approved-calendar-preview .cg-legend .cg-pref { width:11px; height:11px; border-radius:3px; background:var(--available-fill); }
+#es-approved-calendar-preview .cg-cell.cg-y .cg-mark { display:none; }
+#es-approved-calendar-preview .cg-cell.cg-y { background:var(--maybe-fill); }
+#es-approved-calendar-preview .cg-cell { min-height:44px; }
+#es-approved-calendar-preview .cg-nudge { font-size:12px; color:var(--sub); margin:7px 0 5px; }
+#es-approved-calendar-preview .cg-sheet {
   padding:14px 15px 16px; border-top:1px solid var(--line); border-radius:18px 18px 0 0;
   background:var(--paper); box-shadow:0 -8px 25px color-mix(in srgb,var(--ink) 9%,transparent);
 }
-#es-quick-edit-mode-preview .cg-sheet[hidden], #es-quick-edit-mode-preview .cg-reset[hidden] { display:none; }
-#es-quick-edit-mode-preview .cg-sheet-heading { display:flex; justify-content:space-between; gap:8px; align-items:start; }
-#es-quick-edit-mode-preview .cg-sheet-heading h3 { margin:0; font-size:17px; font-weight:700; }
-#es-quick-edit-mode-preview .cg-sheet-heading p { margin:2px 0 0; font-size:12px; color:var(--sub); }
-#es-quick-edit-mode-preview .cg-close, #es-quick-edit-mode-preview .cg-reset {
+#es-approved-calendar-preview .cg-sheet[hidden], #es-approved-calendar-preview .cg-reset[hidden] { display:none; }
+#es-approved-calendar-preview .cg-sheet-heading { display:flex; justify-content:space-between; gap:8px; align-items:start; }
+#es-approved-calendar-preview .cg-sheet-heading h3 { margin:0; font-size:17px; font-weight:700; }
+#es-approved-calendar-preview .cg-sheet-heading p { margin:2px 0 0; font-size:12px; color:var(--sub); }
+#es-approved-calendar-preview .cg-close, #es-approved-calendar-preview .cg-reset {
   min-height:44px; border:0; padding:0 4px; background:none; color:var(--brand); font:inherit; font-weight:650;
 }
-#es-quick-edit-mode-preview .cg-context { margin:5px 0 12px; padding:8px 10px; border-radius:8px; background:var(--soft); font-size:12px; }
-#es-quick-edit-mode-preview .cg-context p { margin:0; }
-#es-quick-edit-mode-preview .cg-context p + p { margin-top:4px; }
-#es-quick-edit-mode-preview .cg-context .cg-calendar { margin-right:5px; }
-#es-quick-edit-mode-preview .cg-edit-label { display:block; margin:0 0 5px; font-size:12px; font-weight:700; }
-#es-quick-edit-mode-preview .cg-options { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:5px; }
-#es-quick-edit-mode-preview .cg-options button {
+#es-approved-calendar-preview .cg-context { margin:5px 0 12px; padding:8px 10px; border-radius:8px; background:var(--soft); font-size:12px; }
+#es-approved-calendar-preview .cg-context p { margin:0; }
+#es-approved-calendar-preview .cg-context p + p { margin-top:4px; }
+#es-approved-calendar-preview .cg-context .cg-calendar { margin-right:5px; }
+#es-approved-calendar-preview .cg-edit-label { display:block; margin:0 0 5px; font-size:12px; font-weight:700; }
+#es-approved-calendar-preview .cg-options { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:5px; }
+#es-approved-calendar-preview .cg-options button {
   min-height:44px; padding:0 2px; border:1px solid var(--line); border-radius:6px;
   background:var(--paper); color:var(--ink); font:inherit; font-size:12px; font-weight:650;
 }
-#es-quick-edit-mode-preview .cg-options button[aria-pressed="true"] { border-color:var(--brand); color:var(--brand); }
-#es-quick-edit-mode-preview .cg-save {
+#es-approved-calendar-preview .cg-options button[aria-pressed="true"] { border-color:var(--brand); color:var(--brand); }
+#es-approved-calendar-preview .cg-save {
   min-height:44px; width:100%; border:0; border-radius:7px; margin-top:8px; background:#4f46e5;
   color:#fff; font:inherit; font-weight:650;
 }
-#es-quick-edit-mode-preview .cg-save:disabled { opacity:.55; }
-#es-quick-edit-mode-preview .cg-reset { display:block; margin:0 auto; font-size:12px; }
-#es-quick-edit-mode-preview .cg-feedback { min-height:20px; margin:3px 0 0; font-size:12px; color:var(--sub); }
+#es-approved-calendar-preview .cg-save:disabled { opacity:.55; }
+#es-approved-calendar-preview .cg-reset { display:block; margin:0 auto; font-size:12px; }
+#es-approved-calendar-preview .cg-feedback { min-height:20px; margin:3px 0 0; font-size:12px; color:var(--sub); }
 
-#es-quick-edit-mode-preview .cg-stage { min-height: 655px; }
-#es-quick-edit-mode-preview .cg-default-header { padding: 12px 15px; }
-#es-quick-edit-mode-preview .cg-default-header p { margin:0; font-size:12px; color:var(--sub); }
-#es-quick-edit-mode-preview .cg-tools { margin-top:12px; }
-#es-quick-edit-mode-preview .cg-default-demo .cg-cell.cg-y .cg-mark { display:inline; }
-#es-quick-edit-mode-preview .cg-default-demo .cg-grid { margin-top:7px; }
-#es-quick-edit-mode-preview .cg-default-note { min-height:20px; margin:12px 0 0; font-size:12px; color:var(--sub); }
-#es-quick-edit-mode-preview .cg-default-demo .cg-day { min-height:34px; }
-#es-quick-edit-mode-preview .cg-options { grid-template-columns:repeat(2,minmax(0,1fr)); }
-#es-quick-edit-mode-preview .cg-legend .cg-x { color:light-dark(#b42334,#fda4af); }
-#es-quick-edit-mode-preview .cg-legend .cg-calendar { color:var(--unavailable-ink); }
+#es-approved-calendar-preview .cg-stage { min-height: 655px; }
+#es-approved-calendar-preview .cg-default-header { padding: 12px 15px; }
+#es-approved-calendar-preview .cg-default-header p { margin:0; font-size:12px; color:var(--sub); }
+#es-approved-calendar-preview .cg-tools { margin-top:12px; }
+#es-approved-calendar-preview .cg-default-demo .cg-cell.cg-y .cg-mark { display:inline; }
+#es-approved-calendar-preview .cg-default-demo .cg-grid { margin-top:7px; }
+#es-approved-calendar-preview .cg-default-note { min-height:20px; margin:12px 0 0; font-size:12px; color:var(--sub); }
+#es-approved-calendar-preview .cg-default-demo .cg-day { min-height:34px; }
+#es-approved-calendar-preview .cg-options { grid-template-columns:repeat(2,minmax(0,1fr)); }
+#es-approved-calendar-preview .cg-legend .cg-x { color:light-dark(#b42334,#fda4af); }
+#es-approved-calendar-preview .cg-legend .cg-calendar { color:var(--unavailable-ink); }
 
-#es-quick-edit-mode-preview .cg-cell.cg-g .cg-badge {
+#es-approved-calendar-preview .cg-cell.cg-g .cg-badge {
   color:white;
   filter:drop-shadow(0 0 1px #104526) drop-shadow(0 0 1px #104526);
 }
-#es-quick-edit-mode-preview .cg-stage { min-height:690px; }
+#es-approved-calendar-preview .cg-stage { min-height:690px; }
 
-#es-quick-edit-mode-preview .cg-stage { min-height:0; }
-#es-quick-edit-mode-preview .cg-move {
+#es-approved-calendar-preview .cg-stage { min-height:0; }
+#es-approved-calendar-preview .cg-move {
   margin:0 0 12px; padding:9px 10px; border:1px solid var(--line);
   border-radius:8px; background:var(--paper); font-size:12px;
 }
-#es-quick-edit-mode-preview .cg-move[hidden], #es-quick-edit-mode-preview .cg-move-action[hidden] { display:none; }
-#es-quick-edit-mode-preview .cg-move strong { font-size:13px; }
-#es-quick-edit-mode-preview .cg-move p { margin:3px 0 0; color:var(--sub); }
-#es-quick-edit-mode-preview .cg-move-action {
+#es-approved-calendar-preview .cg-move[hidden], #es-approved-calendar-preview .cg-move-action[hidden] { display:none; }
+#es-approved-calendar-preview .cg-move strong { font-size:13px; }
+#es-approved-calendar-preview .cg-move p { margin:3px 0 0; color:var(--sub); }
+#es-approved-calendar-preview .cg-move-action {
   min-height:44px; margin-top:5px; border:0; background:none; padding:0;
   color:var(--brand); font:inherit; font-weight:700;
 }
 
-#es-quick-edit-mode-preview .cg-page-heading { display:flex; justify-content:space-between; align-items:center; gap:8px; }
-#es-quick-edit-mode-preview .cg-page-heading h2 { margin:0; }
-#es-quick-edit-mode-preview .cg-mode {
+#es-approved-calendar-preview .cg-page-heading { display:flex; justify-content:space-between; align-items:center; gap:8px; }
+#es-approved-calendar-preview .cg-page-heading h2 { margin:0; }
+#es-approved-calendar-preview .cg-mode {
   min-height:44px; min-width:44px; border:0; background:none;
   color:var(--brand); padding:0; font:inherit; font-weight:700;
 }
-#es-quick-edit-mode-preview .cg-badge[hidden] { display:none; }
-#es-quick-edit-mode-preview .cg-mode-status { margin:7px 0 0; color:var(--brand); font-size:12px; font-weight:700; }
-#es-quick-edit-mode-preview .cg-mode-status[hidden] { display:none; }
+#es-approved-calendar-preview .cg-badge[hidden] { display:none; }
+#es-approved-calendar-preview .cg-mode-status { margin:7px 0 0; color:var(--brand); font-size:12px; font-weight:700; }
+#es-approved-calendar-preview .cg-mode-status[hidden] { display:none; }
+
+#es-approved-calendar-preview .cg-cell.cg-r.has-calendar { background:var(--unavailable-fill); }
+#es-approved-calendar-preview .cg-legend .cg-swatch { width:11px; height:11px; border-radius:3px; background:var(--fill); }
+#es-approved-calendar-preview .cg-legend .cg-swatch.cg-r { color:var(--unavailable-ink); display:inline-grid; place-items:center; font-size:10px; line-height:1; }
+
+#es-approved-calendar-preview .cg-cell.has-calendar .cg-badge {
+  color:#fff;
+  width:19px; height:20px;
+  filter:drop-shadow(0 0 1px #242126) drop-shadow(0 0 1px #242126);
+}
+#es-approved-calendar-preview .cg-cell.has-calendar .cg-calendar {
+  width:17px; height:15px; border-width:2px; border-radius:4px;
+  background:radial-gradient(circle at 4px 8px,currentColor 1px,transparent 1.3px),
+             radial-gradient(circle at 9px 8px,currentColor 1px,transparent 1.3px);
+}
+#es-approved-calendar-preview .cg-cell.has-calendar .cg-calendar::before { top:3px; }
+
+#es-approved-calendar-preview .cg-cell.is-default {
+  --default-fill-strength: light-dark(45%,50%);
+  background:color-mix(in srgb,var(--fill) var(--default-fill-strength),var(--paper));
+}
+
+#es-approved-calendar-preview { color-scheme:dark; }
+#es-approved-calendar-preview .cg-stage { padding:10px 1px 14px; }
+#es-approved-calendar-preview .cg-phone { max-width:586px; border-radius:14px; }
+#es-approved-calendar-preview header { padding:15px 15px 13px; }
+#es-approved-calendar-preview .cg-tools {
+  display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:7px; margin-top:8px;
+}
+#es-approved-calendar-preview .cg-tool { background:var(--paper); color:var(--ink); min-height:37px; font-size:11px; }
+#es-approved-calendar-preview .cg-tool .cg-dot { display:inline-block; width:9px; height:9px; border-radius:50%; background:var(--fill); }
+#es-approved-calendar-preview main { padding:0; }
+#es-approved-calendar-preview .cg-hint { padding:0 15px; }
+#es-approved-calendar-preview .cg-week-panel { padding:13px 15px 17px; border-bottom:1px solid var(--line); }
+#es-approved-calendar-preview .cg-week-panel .cg-actions { margin:1px 0 8px; }
+#es-approved-calendar-preview .cg-actions button { border:0; min-height:32px; background:none; padding:0; color:var(--brand); font:inherit; }
+#es-approved-calendar-preview .cg-actions button:last-child { color:#f87171; }
+#es-approved-calendar-preview .cg-actions button:disabled { opacity:.55; }
+#es-approved-calendar-preview .cg-grid { grid-template-columns: minmax(35px,1.18fr) repeat(7,minmax(0,1fr)); }
+#es-approved-calendar-preview .cg-day { min-height:34px; }
+#es-approved-calendar-preview .cg-cell.is-default::before {
+  inset:0; width:auto; height:auto; opacity:.86;
+  background:linear-gradient(to top right,transparent calc(50% - .7px),color-mix(in srgb,#fafafa 70%,transparent) 50%,transparent calc(50% + .7px));
+}
+#es-approved-calendar-preview .cg-cell.cg-r:not(.has-calendar) { border-color:transparent; }
+#es-approved-calendar-preview .cg-cell.cg-r.has-calendar { border-color:transparent; }
+#es-approved-calendar-preview .cg-feedback { margin:7px 15px 5px; }
+#es-approved-calendar-preview .cg-sheet { position:relative; }
+@media(max-width:360px) {
+  #es-approved-calendar-preview .cg-week-panel, #es-approved-calendar-preview header, #es-approved-calendar-preview .cg-hint { padding-inline:9px; }
+}
+
+#es-approved-calendar-preview .cg-stage { padding:0; }
+#es-approved-calendar-preview .cg-phone {
+  position:relative; display:block; max-width:538px; min-height:782px;
+  border:0; border-radius:8px; overflow:hidden;
+  --paper:#09090b; --ink:#fafafa; --sub:#a1a1aa; --line:#27272a;
+  --soft:#18181b; --brand:#818cf8; --available-fill:#22c55e;
+  --unavailable-fill:#ef4444; --maybe-fill:#facc15;
+}
+#es-approved-calendar-preview header { padding:18px 16px 16px; }
+#es-approved-calendar-preview .cg-page-heading h2 { font-size:25px; line-height:1.15; }
+#es-approved-calendar-preview .cg-mode { min-height:36px; padding-inline:8px; font-size:13px; }
+#es-approved-calendar-preview .cg-mode[aria-pressed="true"] { background:#4f46e5; color:#fff; border-radius:7px; }
+#es-approved-calendar-preview .cg-tools { margin-top:9px; gap:8px; }
+#es-approved-calendar-preview .cg-tool {
+  min-height:44px; border-color:#27272a; font-size:clamp(11px,3vw,15px); gap:6px;
+}
+#es-approved-calendar-preview .cg-nudge { margin:9px 0 0; color:var(--brand); }
+#es-approved-calendar-preview .cg-week-panel { padding:15px 16px 26px; }
+#es-approved-calendar-preview .cg-week { font-size:19px; font-weight:650; }
+#es-approved-calendar-preview .cg-week-panel .cg-actions { margin:4px 0 8px; gap:12px; font-size:15px; }
+#es-approved-calendar-preview .cg-actions button:last-child { color:#f87171; }
+#es-approved-calendar-preview .cg-grid {
+  gap:5px 4px; grid-template-columns:minmax(34px,1.23fr) repeat(7,minmax(0,1fr));
+}
+#es-approved-calendar-preview .cg-day, #es-approved-calendar-preview .cg-row {
+  font-size:clamp(11px,3vw,14px); border-radius:6px; 
+}
+#es-approved-calendar-preview .cg-day { min-height:40px; gap:2px; }
+#es-approved-calendar-preview .cg-day small { font-size:inherit; color:#797981; }
+#es-approved-calendar-preview .cg-row { justify-content:end; padding-inline:4px; color:#81818a; }
+#es-approved-calendar-preview .cg-row, #es-approved-calendar-preview .cg-cell { min-height:37px; }
+#es-approved-calendar-preview .cg-cell { border:0; border-radius:6px; }
+#es-approved-calendar-preview .cg-cell.is-default.cg-g { background:#156634; }
+#es-approved-calendar-preview .cg-cell.is-default.cg-y { background:#816a0f; }
+#es-approved-calendar-preview .cg-cell.is-default.cg-r { background:#7b2627; }
+#es-approved-calendar-preview .cg-cell.is-default::before {
+  opacity:1;
+  background:linear-gradient(to top right,transparent calc(50% - 1px),#ffffffa6 calc(50% - .5px),#ffffffa6 calc(50% + .5px),transparent calc(50% + 1px));
+}
+#es-approved-calendar-preview .cg-feedback { min-height:16px; }
+#es-approved-calendar-preview .cg-scrim { position:fixed; inset:0; z-index:9; background:#0009; }
+#es-approved-calendar-preview .cg-scrim[hidden], #es-approved-calendar-preview .cg-nudge[hidden] { display:none; }
+#es-approved-calendar-preview .cg-sheet {
+  position:fixed; z-index:10; bottom:0; left:50%; transform:translateX(-50%);
+  width:min(100%,538px); max-height:85vh; overflow:auto;
+}
+#es-approved-calendar-preview .cg-native-tabs { font-size:11px; }
+#es-approved-calendar-preview .cg-nav-icon { display:none; }
+
+#es-approved-calendar-preview .cg-phone { max-width:393px; min-height:0; }
+#es-approved-calendar-preview header, #es-approved-calendar-preview main { width:100%; }
+#es-approved-calendar-preview .cg-sheet { width:min(100%,393px); }
+#es-approved-calendar-preview header { padding-inline:16px; }
+#es-approved-calendar-preview .cg-week-panel { padding-inline:16px; padding-bottom:20px; }
+#es-approved-calendar-preview .cg-week-panel .cg-actions { font-size:14px; }
+#es-approved-calendar-preview .cg-grid { grid-template-columns:minmax(39px,1.15fr) repeat(7,minmax(0,1fr)); }
+#es-approved-calendar-preview .cg-day small { font-size:11px; }
+#es-approved-calendar-preview .cg-native-tabs { min-height:47px; }
+@media(max-width:350px) {
+  #es-approved-calendar-preview header, #es-approved-calendar-preview .cg-week-panel { padding-inline:10px; }
+  #es-approved-calendar-preview .cg-week-panel .cg-actions { font-size:13px; }
+}
+
+#es-approved-calendar-preview .cg-cell.has-calendar .cg-calendar-music { width:19px; height:18px; background:none; }
+#es-approved-calendar-preview .cg-calendar:not(.cg-calendar-music) > span { display:none; }
+#es-approved-calendar-preview .cg-cell.has-calendar .cg-calendar-music > span {
+  position:absolute; inset:4px 0 0; display:grid; place-items:center;
+  font:700 11px/1 system-ui,sans-serif;
+}
+
+#es-approved-calendar-preview .cg-cell.has-calendar .cg-badge {
+  width:23px; height:23px; filter:drop-shadow(0 0 1px #10101095);
+}
+#es-approved-calendar-preview .cg-cell.has-calendar .cg-calendar {
+  width:19px; height:17px; border-width:1.3px; border-radius:3px;
+        background-position:3px 2px,8px 2px;
+}
+#es-approved-calendar-preview .cg-cell.has-calendar .cg-calendar::after { border-inline-width:1.25px; }
+#es-approved-calendar-preview .cg-cell.has-calendar .cg-calendar-music {
+  width:21px; height:20px; background:none;
+}
+#es-approved-calendar-preview .cg-cell.has-calendar .cg-calendar-music > .cg-note {
+  display:block; inset:6px auto auto 9px; height:9px; width:1.5px; background:currentColor; border-radius:1px;
+}
+#es-approved-calendar-preview .cg-note::before {
+  content:""; position:absolute; left:-4px; bottom:-.5px; width:5.5px; height:3.5px;
+  border-radius:50%; background:currentColor; transform:rotate(-22deg);
+}
+#es-approved-calendar-preview .cg-note::after {
+  content:""; position:absolute; top:0; left:1px; width:4px; height:4px;
+  border:1.3px solid currentColor; border-bottom:0; border-left:0; border-radius:0 4px 0 0;
+}
+
+#es-approved-calendar-preview .cg-cell.cg-y.has-calendar .cg-badge {
+  color:#fff; filter:drop-shadow(0 0 1px #120f03);
+}
+
+#es-approved-calendar-preview .cg-cell.has-calendar .cg-badge {
+  width:26px; height:26px; color:#fff;
+}
+#es-approved-calendar-preview .cg-calendar-glyph { display:grid; place-items:center; width:26px; height:26px; }
+#es-approved-calendar-preview .cg-calendar-glyph .cg-glyph-plain { display:block; width:22px; height:22px; }
+#es-approved-calendar-preview .cg-calendar-glyph .cg-glyph-music { display:none; width:25.3px; height:25.3px; }
+#es-approved-calendar-preview .cg-calendar-glyph.is-music .cg-glyph-plain { display:none; }
+#es-approved-calendar-preview .cg-calendar-glyph.is-music .cg-glyph-music { display:block; }
 </style>
 
-<div id="es-quick-edit-mode-preview"  aria-label="My Schedule quick editing">
-
+<div id="es-approved-calendar-preview" >
 <section class="cg-stage" aria-label="My Schedule">
   <article class="cg-phone" aria-label="My Schedule">
     <header>
-      <div class="cg-statusbar" aria-hidden="true"><span>9:41</span><span>▮▮▮ &nbsp; ▰</span></div>
       <div class="cg-page-heading">
         <h2>My Schedule</h2>
         <button type="button" class="cg-mode" aria-pressed="false">Quick Edit</button>
       </div>
+      <div class="cg-tools" role="group" aria-label="Availability colors">
+        <span class="cg-tool cg-r cg-first-status"><i class="cg-dot" aria-hidden="true"></i>Unavailable</span>
+        <span class="cg-tool cg-g"><i class="cg-dot" aria-hidden="true"></i>Available</span>
+        <span class="cg-tool cg-y"><i class="cg-dot" aria-hidden="true"></i>Maybe</span>
+      </div>
+      <p class="cg-nudge" role="status" hidden>Quick Edit is on. Tap to cycle Available → Unavailable → Default.</p>
     </header>
     <main>
-      <div class="cg-week">Week of 2027-02-22</div>
-      <p class="cg-mode-status" role="status" hidden>Quick Edit is on</p>
-      <p class="cg-nudge">Tap a slot to see its details.</p>
-      <div class="cg-grid" role="group" aria-label="Weekly availability">
-        <span></span><div class="cg-day">Mon<small>22</small></div><div class="cg-day">Tue<small>23</small></div><div class="cg-day">Wed<small>24</small></div><div class="cg-day">Thu<small>25</small></div><div class="cg-day">Fri<small>26</small></div><div class="cg-day">Sat<small>27</small></div><div class="cg-day">Sun<small>28</small></div>
-        <div class="cg-row" aria-label="Morning, 9 AM–noon">Morn</div><button type="button" class="cg-cell cg-g is-default" data-cell="0-0" data-title="Mon 22 · Morning · 9 AM–noon" data-detail="Available by default" aria-pressed="false" aria-label="Mon 22 · Morning · 9 AM–noon. Available by default"></button><button type="button" class="cg-cell cg-u" data-cell="0-1" data-title="Tue 23 · Morning · 9 AM–noon" data-detail="Availability not set" aria-pressed="false" aria-label="Tue 23 · Morning · 9 AM–noon. Availability not set"></button><button type="button" class="cg-cell cg-g is-default" data-cell="0-2" data-title="Wed 24 · Morning · 9 AM–noon" data-detail="Available by default" aria-pressed="false" aria-label="Wed 24 · Morning · 9 AM–noon. Available by default"></button><button type="button" class="cg-cell cg-u" data-cell="0-3" data-title="Thu 25 · Morning · 9 AM–noon" data-detail="Availability not set" aria-pressed="false" aria-label="Thu 25 · Morning · 9 AM–noon. Availability not set"></button><button type="button" class="cg-cell cg-u" data-cell="0-4" data-title="Fri 26 · Morning · 9 AM–noon" data-detail="Availability not set" aria-pressed="false" aria-label="Fri 26 · Morning · 9 AM–noon. Availability not set"></button><button type="button" class="cg-cell cg-g" data-cell="0-5" data-title="Sat 27 · Morning · 9 AM–noon" data-detail="Available · set in EnsembleSync" aria-pressed="false" aria-label="Sat 27 · Morning · 9 AM–noon. Available · set in EnsembleSync"></button><button type="button" class="cg-cell cg-u" data-cell="0-6" data-title="Sun 28 · Morning · 9 AM–noon" data-detail="Availability not set" aria-pressed="false" aria-label="Sun 28 · Morning · 9 AM–noon. Availability not set"></button><div class="cg-row" aria-label="Afternoon, noon–5 PM">Aft</div><button type="button" class="cg-cell cg-u" data-cell="1-0" data-title="Mon 22 · Afternoon · noon–5 PM" data-detail="Availability not set" aria-pressed="false" aria-label="Mon 22 · Afternoon · noon–5 PM. Availability not set"></button><button type="button" class="cg-cell cg-y is-default" data-cell="1-1" data-title="Tue 23 · Afternoon · noon–5 PM" data-detail="Maybe by default" aria-pressed="false" aria-label="Tue 23 · Afternoon · noon–5 PM. Maybe by default"></button><button type="button" class="cg-cell cg-u" data-cell="1-2" data-title="Wed 24 · Afternoon · noon–5 PM" data-detail="Availability not set" aria-pressed="false" aria-label="Wed 24 · Afternoon · noon–5 PM. Availability not set"></button><button type="button" class="cg-cell cg-u" data-cell="1-3" data-title="Thu 25 · Afternoon · noon–5 PM" data-detail="Availability not set" aria-pressed="false" aria-label="Thu 25 · Afternoon · noon–5 PM. Availability not set"></button><button type="button" class="cg-cell cg-r" data-cell="1-4" data-title="Fri 26 · Afternoon · noon–5 PM" data-detail="Unavailable · set in EnsembleSync" aria-pressed="false" aria-label="Fri 26 · Afternoon · noon–5 PM. Unavailable · set in EnsembleSync"><span class="cg-mark" aria-hidden="true">×</span></button><button type="button" class="cg-cell cg-g is-default" data-cell="1-5" data-title="Sat 27 · Afternoon · noon–5 PM" data-detail="Available by default" aria-pressed="false" aria-label="Sat 27 · Afternoon · noon–5 PM. Available by default"></button><button type="button" class="cg-cell cg-u" data-cell="1-6" data-title="Sun 28 · Afternoon · noon–5 PM" data-detail="Availability not set" aria-pressed="false" aria-label="Sun 28 · Afternoon · noon–5 PM. Availability not set"></button><div class="cg-row" aria-label="Early evening, 5–7 PM">E.Eve</div><button type="button" class="cg-cell cg-g" data-cell="2-0" data-title="Mon 22 · Early evening · 5–7 PM" data-detail="Available · set in EnsembleSync" aria-pressed="false" aria-label="Mon 22 · Early evening · 5–7 PM. Available · set in EnsembleSync"></button><button type="button" class="cg-cell cg-r has-calendar" data-cell="2-1" data-legacy-rehearsal="5:30–6:30 PM" data-title="Tue 23 · Early evening · 5–7 PM" data-detail="Available by default · Calendar conflict, 5:30–6:30 PM" aria-pressed="false" aria-label="Tue 23 · Early evening · 5–7 PM. Unavailable · Calendar conflict, 5:30–6:30 PM"><span class="cg-badge"><span class="cg-calendar" aria-hidden="true"></span></span></button><button type="button" class="cg-cell cg-g" data-cell="2-2" data-title="Wed 24 · Early evening · 5–7 PM" data-detail="Available · set in EnsembleSync" aria-pressed="false" aria-label="Wed 24 · Early evening · 5–7 PM. Available · set in EnsembleSync"></button><button type="button" class="cg-cell cg-r has-calendar" data-cell="2-3" data-title="Thu 25 · Early evening · 5–7 PM" data-detail="Available by default · Calendar conflict, 5–5:30 PM" aria-pressed="false" aria-label="Thu 25 · Early evening · 5–7 PM. Unavailable · Calendar conflict, 5–5:30 PM"><span class="cg-badge"><span class="cg-calendar" aria-hidden="true"></span></span></button><button type="button" class="cg-cell cg-y" data-cell="2-4" data-title="Fri 26 · Early evening · 5–7 PM" data-detail="Maybe · set in EnsembleSync" aria-pressed="false" aria-label="Fri 26 · Early evening · 5–7 PM. Maybe · set in EnsembleSync"></button><button type="button" class="cg-cell cg-u" data-cell="2-5" data-title="Sat 27 · Early evening · 5–7 PM" data-detail="Availability not set" aria-pressed="false" aria-label="Sat 27 · Early evening · 5–7 PM. Availability not set"></button><button type="button" class="cg-cell cg-u" data-cell="2-6" data-title="Sun 28 · Early evening · 5–7 PM" data-detail="Availability not set" aria-pressed="false" aria-label="Sun 28 · Early evening · 5–7 PM. Availability not set"></button><div class="cg-row" aria-label="Evening, 7–10 PM">Eve</div><button type="button" class="cg-cell cg-r" data-cell="3-0" data-title="Mon 22 · Evening · 7–10 PM" data-detail="Unavailable · set in EnsembleSync" aria-pressed="false" aria-label="Mon 22 · Evening · 7–10 PM. Unavailable · set in EnsembleSync"><span class="cg-mark" aria-hidden="true">×</span></button><button type="button" class="cg-cell cg-g" data-cell="3-1" data-title="Tue 23 · Evening · 7–10 PM" data-detail="Available · set in EnsembleSync" aria-pressed="false" aria-label="Tue 23 · Evening · 7–10 PM. Available · set in EnsembleSync"></button><button type="button" class="cg-cell cg-r has-calendar" data-cell="3-2" data-legacy-rehearsal="7–8:30 PM" data-busy-after-move="8–10 PM" data-title="Wed 24 · Evening · 7–10 PM" data-detail="Unavailable · Busy on Google Calendar, 7–10 PM · Available by default" aria-pressed="false" aria-label="Wed 24 · Evening · 7–10 PM. Unavailable · Busy on Google Calendar, 7–10 PM · Available by default"><span class="cg-badge"><span class="cg-calendar" aria-hidden="true"></span></span></button><button type="button" class="cg-cell cg-y is-default" data-cell="3-3" data-title="Thu 25 · Evening · 7–10 PM" data-detail="Maybe by default" aria-pressed="false" aria-label="Thu 25 · Evening · 7–10 PM. Maybe from your usual schedule"></button><button type="button" class="cg-cell cg-u" data-cell="3-4" data-title="Fri 26 · Evening · 7–10 PM" data-detail="Availability not set" aria-pressed="false" aria-label="Fri 26 · Evening · 7–10 PM. Availability not set"></button><button type="button" class="cg-cell cg-g has-calendar" data-cell="3-5" data-ensemble-session="Rehearsal, 7–9 PM" data-title="Sat 27 · Evening · 7–10 PM" data-detail="Available · set in EnsembleSync" aria-pressed="false" aria-label="Sat 27 · Evening · 7–10 PM. Available · EnsembleSync rehearsal, 7–9 PM"><span class="cg-badge"><span class="cg-calendar" aria-hidden="true"></span></span></button><button type="button" class="cg-cell cg-r is-default" data-cell="3-6" data-title="Sun 28 · Evening · 7–10 PM" data-detail="Unavailable by default" aria-pressed="false" aria-label="Sun 28 · Evening · 7–10 PM. Unavailable by default"><span class="cg-mark" aria-hidden="true">×</span></button>
-      </div>
-      <div class="cg-legend"><span><i class="cg-pref" aria-hidden="true"></i>Available</span><span><b class="cg-x" aria-hidden="true">×</b> Unavailable</span><span><i class="cg-key cg-slash" aria-hidden="true"></i>Default schedule</span><span><span class="cg-calendar" aria-hidden="true"></span> Calendar conflict</span></div>
-      
+
+      <section class="cg-week-panel" data-week="0" aria-label="Week of 2026-12-21">
+        <div class="cg-week">Week of 2026-12-21</div>
+        <div class="cg-actions">
+          <button type="button" data-week-action="copy">Copy previous week</button>
+          <button type="button" data-week-action="clear">Clear this week</button>
+        </div>
+        <div class="cg-grid" role="group" aria-label="Weekly availability">
+          <span></span><div class="cg-day">Mon<small>12/21</small></div><div class="cg-day">Tue<small>12/22</small></div><div class="cg-day">Wed<small>12/23</small></div><div class="cg-day">Thu<small>12/24</small></div><div class="cg-day">Fri<small>12/25</small></div><div class="cg-day">Sat<small>12/26</small></div><div class="cg-day">Sun<small>12/27</small></div>
+          <div class="cg-row" aria-label="Morning, 9 AM–noon">Morn</div>
+          <button type="button" class="cg-cell cg-r is-default" data-cell="0-0-0"  data-title="Mon 12/21 · Morning · 9 AM–noon" data-detail="Unavailable by default" aria-pressed="false" aria-label="Mon 12/21 · Morning · 9 AM–noon. Unavailable by default"></button>
+          <button type="button" class="cg-cell cg-r is-default" data-cell="0-0-1"  data-title="Tue 12/22 · Morning · 9 AM–noon" data-detail="Unavailable by default" aria-pressed="false" aria-label="Tue 12/22 · Morning · 9 AM–noon. Unavailable by default"></button>
+          <button type="button" class="cg-cell cg-r is-default" data-cell="0-0-2"  data-title="Wed 12/23 · Morning · 9 AM–noon" data-detail="Unavailable by default" aria-pressed="false" aria-label="Wed 12/23 · Morning · 9 AM–noon. Unavailable by default"></button>
+          <button type="button" class="cg-cell cg-r is-default" data-cell="0-0-3"  data-title="Thu 12/24 · Morning · 9 AM–noon" data-detail="Unavailable by default" aria-pressed="false" aria-label="Thu 12/24 · Morning · 9 AM–noon. Unavailable by default"></button>
+          <button type="button" class="cg-cell cg-r is-default" data-cell="0-0-4"  data-title="Fri 12/25 · Morning · 9 AM–noon" data-detail="Unavailable by default" aria-pressed="false" aria-label="Fri 12/25 · Morning · 9 AM–noon. Unavailable by default"></button>
+          <button type="button" class="cg-cell cg-r" data-cell="0-0-5"  data-title="Sat 12/26 · Morning · 9 AM–noon" data-detail="Unavailable · set in EnsembleSync · Unavailable by default" aria-pressed="false" aria-label="Sat 12/26 · Morning · 9 AM–noon. Unavailable · set in EnsembleSync · Unavailable by default"></button>
+          <button type="button" class="cg-cell cg-r is-default" data-cell="0-0-6"  data-title="Sun 12/27 · Morning · 9 AM–noon" data-detail="Unavailable by default" aria-pressed="false" aria-label="Sun 12/27 · Morning · 9 AM–noon. Unavailable by default"></button>
+          <div class="cg-row" aria-label="Afternoon, noon–5 PM">Aft</div>
+          <button type="button" class="cg-cell cg-r is-default" data-cell="0-1-0"  data-title="Mon 12/21 · Afternoon · noon–5 PM" data-detail="Unavailable by default" aria-pressed="false" aria-label="Mon 12/21 · Afternoon · noon–5 PM. Unavailable by default"></button>
+          <button type="button" class="cg-cell cg-r is-default" data-cell="0-1-1"  data-title="Tue 12/22 · Afternoon · noon–5 PM" data-detail="Unavailable by default" aria-pressed="false" aria-label="Tue 12/22 · Afternoon · noon–5 PM. Unavailable by default"></button>
+          <button type="button" class="cg-cell cg-r is-default" data-cell="0-1-2"  data-title="Wed 12/23 · Afternoon · noon–5 PM" data-detail="Unavailable by default" aria-pressed="false" aria-label="Wed 12/23 · Afternoon · noon–5 PM. Unavailable by default"></button>
+          <button type="button" class="cg-cell cg-r is-default" data-cell="0-1-3"  data-title="Thu 12/24 · Afternoon · noon–5 PM" data-detail="Unavailable by default" aria-pressed="false" aria-label="Thu 12/24 · Afternoon · noon–5 PM. Unavailable by default"></button>
+          <button type="button" class="cg-cell cg-r" data-cell="0-1-4"  data-title="Fri 12/25 · Afternoon · noon–5 PM" data-detail="Unavailable · set in EnsembleSync · Unavailable by default" aria-pressed="false" aria-label="Fri 12/25 · Afternoon · noon–5 PM. Unavailable · set in EnsembleSync · Unavailable by default"></button>
+          <button type="button" class="cg-cell cg-r" data-cell="0-1-5"  data-title="Sat 12/26 · Afternoon · noon–5 PM" data-detail="Unavailable · set in EnsembleSync · Unavailable by default" aria-pressed="false" aria-label="Sat 12/26 · Afternoon · noon–5 PM. Unavailable · set in EnsembleSync · Unavailable by default"></button>
+          <button type="button" class="cg-cell cg-y is-default" data-cell="0-1-6"  data-title="Sun 12/27 · Afternoon · noon–5 PM" data-detail="Maybe by default" aria-pressed="false" aria-label="Sun 12/27 · Afternoon · noon–5 PM. Maybe by default"></button>
+          <div class="cg-row" aria-label="Early evening, 5–7 PM">E.Eve</div>
+          <button type="button" class="cg-cell cg-y is-default has-calendar" data-cell="0-2-0" data-ensemble-session="Rehearsal, 5:30–6:30 PM" data-title="Mon 12/21 · Early evening · 5–7 PM" data-detail="Maybe by default" aria-pressed="false" aria-label="Mon 12/21 · Early evening · 5–7 PM. Maybe from your usual schedule · EnsembleSync rehearsal, 5:30–6:30 PM"><span class="cg-badge" aria-hidden="true"><span class="cg-calendar-glyph is-music"><svg class="cg-glyph-plain" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.45" stroke-linecap="round" stroke-linejoin="round">
+<rect x="3.4" y="5.4" width="17.2" height="16.1" rx="2.8"/>
+<path d="M8 3v4.8M16 3v4.8M3.4 9.5h17.2"/>
+</svg><svg class="cg-glyph-music" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.45" stroke-linecap="round" stroke-linejoin="round">
+<rect x="3.4" y="5.4" width="17.2" height="16.1" rx="2.8"/>
+<path d="M8 3v4.8M16 3v4.8M3.4 9.5h17.2"/>
+
+<path d="M10.2 17.9v-4.3m6.2 2.6v-4.4" stroke-width="1.2"/>
+<path d="m10.2 13.6 6.2-1.8" stroke-width="1.8"/>
+<g fill="currentColor" stroke="none">
+  <ellipse cx="8.9" cy="18.1" rx="1.65" ry="1.15" transform="rotate(-20 8.9 18.1)"/>
+  <ellipse cx="15.1" cy="16.4" rx="1.65" ry="1.15" transform="rotate(-20 15.1 16.4)"/>
+</g>
+</svg></span></span></button>
+          <button type="button" class="cg-cell cg-r has-calendar" data-cell="0-2-1"  data-title="Tue 12/22 · Early evening · 5–7 PM" data-detail="Unavailable by default · Calendar conflict, 5:30–6:30 PM" aria-pressed="false" aria-label="Tue 12/22 · Early evening · 5–7 PM. Unavailable · Busy on Google Calendar, 5:30–6:30 PM"><span class="cg-badge" aria-hidden="true"><span class="cg-calendar-glyph"><svg class="cg-glyph-plain" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.45" stroke-linecap="round" stroke-linejoin="round">
+<rect x="3.4" y="5.4" width="17.2" height="16.1" rx="2.8"/>
+<path d="M8 3v4.8M16 3v4.8M3.4 9.5h17.2"/>
+</svg><svg class="cg-glyph-music" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.45" stroke-linecap="round" stroke-linejoin="round">
+<rect x="3.4" y="5.4" width="17.2" height="16.1" rx="2.8"/>
+<path d="M8 3v4.8M16 3v4.8M3.4 9.5h17.2"/>
+
+<path d="M10.2 17.9v-4.3m6.2 2.6v-4.4" stroke-width="1.2"/>
+<path d="m10.2 13.6 6.2-1.8" stroke-width="1.8"/>
+<g fill="currentColor" stroke="none">
+  <ellipse cx="8.9" cy="18.1" rx="1.65" ry="1.15" transform="rotate(-20 8.9 18.1)"/>
+  <ellipse cx="15.1" cy="16.4" rx="1.65" ry="1.15" transform="rotate(-20 15.1 16.4)"/>
+</g>
+</svg></span></span></button>
+          <button type="button" class="cg-cell cg-g has-calendar" data-cell="0-2-2" data-calendar-override="true" data-title="Wed 12/23 · Early evening · 5–7 PM" data-detail="Available · set in EnsembleSync · Available by default · Calendar conflict, 5:30–6:30 PM" aria-pressed="false" aria-label="Wed 12/23 · Early evening · 5–7 PM. Available this week · Calendar conflict overridden"><span class="cg-badge" aria-hidden="true"><span class="cg-calendar-glyph"><svg class="cg-glyph-plain" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.45" stroke-linecap="round" stroke-linejoin="round">
+<rect x="3.4" y="5.4" width="17.2" height="16.1" rx="2.8"/>
+<path d="M8 3v4.8M16 3v4.8M3.4 9.5h17.2"/>
+</svg><svg class="cg-glyph-music" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.45" stroke-linecap="round" stroke-linejoin="round">
+<rect x="3.4" y="5.4" width="17.2" height="16.1" rx="2.8"/>
+<path d="M8 3v4.8M16 3v4.8M3.4 9.5h17.2"/>
+
+<path d="M10.2 17.9v-4.3m6.2 2.6v-4.4" stroke-width="1.2"/>
+<path d="m10.2 13.6 6.2-1.8" stroke-width="1.8"/>
+<g fill="currentColor" stroke="none">
+  <ellipse cx="8.9" cy="18.1" rx="1.65" ry="1.15" transform="rotate(-20 8.9 18.1)"/>
+  <ellipse cx="15.1" cy="16.4" rx="1.65" ry="1.15" transform="rotate(-20 15.1 16.4)"/>
+</g>
+</svg></span></span></button>
+          <button type="button" class="cg-cell cg-r" data-cell="0-2-3"  data-title="Thu 12/24 · Early evening · 5–7 PM" data-detail="Unavailable · set in EnsembleSync · Available by default" aria-pressed="false" aria-label="Thu 12/24 · Early evening · 5–7 PM. Unavailable · set in EnsembleSync · Available by default"></button>
+          <button type="button" class="cg-cell cg-r" data-cell="0-2-4"  data-title="Fri 12/25 · Early evening · 5–7 PM" data-detail="Unavailable · set in EnsembleSync · Available by default" aria-pressed="false" aria-label="Fri 12/25 · Early evening · 5–7 PM. Unavailable · set in EnsembleSync · Available by default"></button>
+          <button type="button" class="cg-cell cg-r" data-cell="0-2-5"  data-title="Sat 12/26 · Early evening · 5–7 PM" data-detail="Unavailable · set in EnsembleSync · Available by default" aria-pressed="false" aria-label="Sat 12/26 · Early evening · 5–7 PM. Unavailable · set in EnsembleSync · Available by default"></button>
+          <button type="button" class="cg-cell cg-g is-default" data-cell="0-2-6"  data-title="Sun 12/27 · Early evening · 5–7 PM" data-detail="Available by default" aria-pressed="false" aria-label="Sun 12/27 · Early evening · 5–7 PM. Available by default"></button>
+          <div class="cg-row" aria-label="Evening, 7–10 PM">Eve</div>
+          <button type="button" class="cg-cell cg-g is-default" data-cell="0-3-0"  data-title="Mon 12/21 · Evening · 7–10 PM" data-detail="Available by default" aria-pressed="false" aria-label="Mon 12/21 · Evening · 7–10 PM. Available by default"></button>
+          <button type="button" class="cg-cell cg-g is-default" data-cell="0-3-1"  data-title="Tue 12/22 · Evening · 7–10 PM" data-detail="Available by default" aria-pressed="false" aria-label="Tue 12/22 · Evening · 7–10 PM. Available by default"></button>
+          <button type="button" class="cg-cell cg-g is-default" data-cell="0-3-2"  data-title="Wed 12/23 · Evening · 7–10 PM" data-detail="Available by default" aria-pressed="false" aria-label="Wed 12/23 · Evening · 7–10 PM. Available by default"></button>
+          <button type="button" class="cg-cell cg-r" data-cell="0-3-3"  data-title="Thu 12/24 · Evening · 7–10 PM" data-detail="Unavailable · set in EnsembleSync · Available by default" aria-pressed="false" aria-label="Thu 12/24 · Evening · 7–10 PM. Unavailable · set in EnsembleSync · Available by default"></button>
+          <button type="button" class="cg-cell cg-r" data-cell="0-3-4"  data-title="Fri 12/25 · Evening · 7–10 PM" data-detail="Unavailable · set in EnsembleSync · Available by default" aria-pressed="false" aria-label="Fri 12/25 · Evening · 7–10 PM. Unavailable · set in EnsembleSync · Available by default"></button>
+          <button type="button" class="cg-cell cg-r" data-cell="0-3-5"  data-title="Sat 12/26 · Evening · 7–10 PM" data-detail="Unavailable · set in EnsembleSync · Available by default" aria-pressed="false" aria-label="Sat 12/26 · Evening · 7–10 PM. Unavailable · set in EnsembleSync · Available by default"></button>
+          <button type="button" class="cg-cell cg-r has-calendar" data-cell="0-3-6"  data-title="Sun 12/27 · Evening · 7–10 PM" data-detail="Available by default · Calendar conflict, 8–9 PM" aria-pressed="false" aria-label="Sun 12/27 · Evening · 7–10 PM. Unavailable · Calendar conflict, 8–9 PM"><span class="cg-badge" aria-hidden="true"><span class="cg-calendar-glyph"><svg class="cg-glyph-plain" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.45" stroke-linecap="round" stroke-linejoin="round">
+<rect x="3.4" y="5.4" width="17.2" height="16.1" rx="2.8"/>
+<path d="M8 3v4.8M16 3v4.8M3.4 9.5h17.2"/>
+</svg><svg class="cg-glyph-music" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.45" stroke-linecap="round" stroke-linejoin="round">
+<rect x="3.4" y="5.4" width="17.2" height="16.1" rx="2.8"/>
+<path d="M8 3v4.8M16 3v4.8M3.4 9.5h17.2"/>
+
+<path d="M10.2 17.9v-4.3m6.2 2.6v-4.4" stroke-width="1.2"/>
+<path d="m10.2 13.6 6.2-1.8" stroke-width="1.8"/>
+<g fill="currentColor" stroke="none">
+  <ellipse cx="8.9" cy="18.1" rx="1.65" ry="1.15" transform="rotate(-20 8.9 18.1)"/>
+  <ellipse cx="15.1" cy="16.4" rx="1.65" ry="1.15" transform="rotate(-20 15.1 16.4)"/>
+</g>
+</svg></span></span></button>
+        </div>
+      </section>
+
+      <section class="cg-week-panel" data-week="1" aria-label="Week of 2026-12-28">
+        <div class="cg-week">Week of 2026-12-28</div>
+        <div class="cg-actions">
+          <button type="button" data-week-action="copy">Copy previous week</button>
+          <button type="button" data-week-action="clear">Clear this week</button>
+        </div>
+        <div class="cg-grid" role="group" aria-label="Weekly availability">
+          <span></span><div class="cg-day">Mon<small>12/28</small></div><div class="cg-day">Tue<small>12/29</small></div><div class="cg-day">Wed<small>12/30</small></div><div class="cg-day">Thu<small>12/31</small></div><div class="cg-day">Fri<small>1/1</small></div><div class="cg-day">Sat<small>1/2</small></div><div class="cg-day">Sun<small>1/3</small></div>
+          <div class="cg-row" aria-label="Morning, 9 AM–noon">Morn</div>
+          <button type="button" class="cg-cell cg-r is-default" data-cell="1-0-0"  data-title="Mon 12/28 · Morning · 9 AM–noon" data-detail="Unavailable by default" aria-pressed="false" aria-label="Mon 12/28 · Morning · 9 AM–noon. Unavailable by default"></button>
+          <button type="button" class="cg-cell cg-r is-default" data-cell="1-0-1"  data-title="Tue 12/29 · Morning · 9 AM–noon" data-detail="Unavailable by default" aria-pressed="false" aria-label="Tue 12/29 · Morning · 9 AM–noon. Unavailable by default"></button>
+          <button type="button" class="cg-cell cg-r is-default" data-cell="1-0-2"  data-title="Wed 12/30 · Morning · 9 AM–noon" data-detail="Unavailable by default" aria-pressed="false" aria-label="Wed 12/30 · Morning · 9 AM–noon. Unavailable by default"></button>
+          <button type="button" class="cg-cell cg-r is-default" data-cell="1-0-3"  data-title="Thu 12/31 · Morning · 9 AM–noon" data-detail="Unavailable by default" aria-pressed="false" aria-label="Thu 12/31 · Morning · 9 AM–noon. Unavailable by default"></button>
+          <button type="button" class="cg-cell cg-g" data-cell="1-0-4"  data-title="Fri 1/1 · Morning · 9 AM–noon" data-detail="Available · set in EnsembleSync · Unavailable by default" aria-pressed="false" aria-label="Fri 1/1 · Morning · 9 AM–noon. Available · set in EnsembleSync · Unavailable by default"></button>
+          <button type="button" class="cg-cell cg-r" data-cell="1-0-5"  data-title="Sat 1/2 · Morning · 9 AM–noon" data-detail="Unavailable · set in EnsembleSync · Unavailable by default" aria-pressed="false" aria-label="Sat 1/2 · Morning · 9 AM–noon. Unavailable · set in EnsembleSync · Unavailable by default"></button>
+          <button type="button" class="cg-cell cg-r" data-cell="1-0-6"  data-title="Sun 1/3 · Morning · 9 AM–noon" data-detail="Unavailable · set in EnsembleSync · Unavailable by default" aria-pressed="false" aria-label="Sun 1/3 · Morning · 9 AM–noon. Unavailable · set in EnsembleSync · Unavailable by default"></button>
+          <div class="cg-row" aria-label="Afternoon, noon–5 PM">Aft</div>
+          <button type="button" class="cg-cell cg-r is-default" data-cell="1-1-0"  data-title="Mon 12/28 · Afternoon · noon–5 PM" data-detail="Unavailable by default" aria-pressed="false" aria-label="Mon 12/28 · Afternoon · noon–5 PM. Unavailable by default"></button>
+          <button type="button" class="cg-cell cg-r" data-cell="1-1-1"  data-title="Tue 12/29 · Afternoon · noon–5 PM" data-detail="Unavailable · set in EnsembleSync · Unavailable by default" aria-pressed="false" aria-label="Tue 12/29 · Afternoon · noon–5 PM. Unavailable · set in EnsembleSync · Unavailable by default"></button>
+          <button type="button" class="cg-cell cg-r is-default" data-cell="1-1-2"  data-title="Wed 12/30 · Afternoon · noon–5 PM" data-detail="Unavailable by default" aria-pressed="false" aria-label="Wed 12/30 · Afternoon · noon–5 PM. Unavailable by default"></button>
+          <button type="button" class="cg-cell cg-r is-default" data-cell="1-1-3"  data-title="Thu 12/31 · Afternoon · noon–5 PM" data-detail="Unavailable by default" aria-pressed="false" aria-label="Thu 12/31 · Afternoon · noon–5 PM. Unavailable by default"></button>
+          <button type="button" class="cg-cell cg-g" data-cell="1-1-4"  data-title="Fri 1/1 · Afternoon · noon–5 PM" data-detail="Available · set in EnsembleSync · Unavailable by default" aria-pressed="false" aria-label="Fri 1/1 · Afternoon · noon–5 PM. Available · set in EnsembleSync · Unavailable by default"></button>
+          <button type="button" class="cg-cell cg-r" data-cell="1-1-5"  data-title="Sat 1/2 · Afternoon · noon–5 PM" data-detail="Unavailable · set in EnsembleSync · Unavailable by default" aria-pressed="false" aria-label="Sat 1/2 · Afternoon · noon–5 PM. Unavailable · set in EnsembleSync · Unavailable by default"></button>
+          <button type="button" class="cg-cell cg-r" data-cell="1-1-6"  data-title="Sun 1/3 · Afternoon · noon–5 PM" data-detail="Unavailable · set in EnsembleSync · Maybe by default" aria-pressed="false" aria-label="Sun 1/3 · Afternoon · noon–5 PM. Unavailable · set in EnsembleSync · Maybe by default"></button>
+          <div class="cg-row" aria-label="Early evening, 5–7 PM">E.Eve</div>
+          <button type="button" class="cg-cell cg-y is-default" data-cell="1-2-0"  data-title="Mon 12/28 · Early evening · 5–7 PM" data-detail="Maybe by default" aria-pressed="false" aria-label="Mon 12/28 · Early evening · 5–7 PM. Maybe by default"></button>
+          <button type="button" class="cg-cell cg-r is-default" data-cell="1-2-1"  data-title="Tue 12/29 · Early evening · 5–7 PM" data-detail="Unavailable by default" aria-pressed="false" aria-label="Tue 12/29 · Early evening · 5–7 PM. Unavailable by default"></button>
+          <button type="button" class="cg-cell cg-g is-default" data-cell="1-2-2"  data-title="Wed 12/30 · Early evening · 5–7 PM" data-detail="Available by default" aria-pressed="false" aria-label="Wed 12/30 · Early evening · 5–7 PM. Available by default"></button>
+          <button type="button" class="cg-cell cg-g is-default" data-cell="1-2-3"  data-title="Thu 12/31 · Early evening · 5–7 PM" data-detail="Available by default" aria-pressed="false" aria-label="Thu 12/31 · Early evening · 5–7 PM. Available by default"></button>
+          <button type="button" class="cg-cell cg-g" data-cell="1-2-4"  data-title="Fri 1/1 · Early evening · 5–7 PM" data-detail="Available · set in EnsembleSync · Available by default" aria-pressed="false" aria-label="Fri 1/1 · Early evening · 5–7 PM. Available · set in EnsembleSync · Available by default"></button>
+          <button type="button" class="cg-cell cg-r" data-cell="1-2-5"  data-title="Sat 1/2 · Early evening · 5–7 PM" data-detail="Unavailable · set in EnsembleSync · Available by default" aria-pressed="false" aria-label="Sat 1/2 · Early evening · 5–7 PM. Unavailable · set in EnsembleSync · Available by default"></button>
+          <button type="button" class="cg-cell cg-r" data-cell="1-2-6"  data-title="Sun 1/3 · Early evening · 5–7 PM" data-detail="Unavailable · set in EnsembleSync · Available by default" aria-pressed="false" aria-label="Sun 1/3 · Early evening · 5–7 PM. Unavailable · set in EnsembleSync · Available by default"></button>
+          <div class="cg-row" aria-label="Evening, 7–10 PM">Eve</div>
+          <button type="button" class="cg-cell cg-g is-default" data-cell="1-3-0"  data-title="Mon 12/28 · Evening · 7–10 PM" data-detail="Available by default" aria-pressed="false" aria-label="Mon 12/28 · Evening · 7–10 PM. Available by default"></button>
+          <button type="button" class="cg-cell cg-g is-default" data-cell="1-3-1"  data-title="Tue 12/29 · Evening · 7–10 PM" data-detail="Available by default" aria-pressed="false" aria-label="Tue 12/29 · Evening · 7–10 PM. Available by default"></button>
+          <button type="button" class="cg-cell cg-g is-default" data-cell="1-3-2"  data-title="Wed 12/30 · Evening · 7–10 PM" data-detail="Available by default" aria-pressed="false" aria-label="Wed 12/30 · Evening · 7–10 PM. Available by default"></button>
+          <button type="button" class="cg-cell cg-r has-calendar" data-cell="1-3-3" data-legacy-rehearsal="7–8:30 PM" data-busy-after-move="8–10 PM" data-title="Thu 12/31 · Evening · 7–10 PM" data-detail="Available by default · Calendar conflict, 7–10 PM" aria-pressed="false" aria-label="Recognized EnsembleSync rehearsal. Thu 12/31 · Evening · 7–10 PM. Unavailable · Available by default · Calendar conflict, 7–10 PM"><span class="cg-badge" aria-hidden="true"><span class="cg-calendar-glyph is-music"><svg class="cg-glyph-plain" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.45" stroke-linecap="round" stroke-linejoin="round">
+<rect x="3.4" y="5.4" width="17.2" height="16.1" rx="2.8"/>
+<path d="M8 3v4.8M16 3v4.8M3.4 9.5h17.2"/>
+</svg><svg class="cg-glyph-music" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.45" stroke-linecap="round" stroke-linejoin="round">
+<rect x="3.4" y="5.4" width="17.2" height="16.1" rx="2.8"/>
+<path d="M8 3v4.8M16 3v4.8M3.4 9.5h17.2"/>
+
+<path d="M10.2 17.9v-4.3m6.2 2.6v-4.4" stroke-width="1.2"/>
+<path d="m10.2 13.6 6.2-1.8" stroke-width="1.8"/>
+<g fill="currentColor" stroke="none">
+  <ellipse cx="8.9" cy="18.1" rx="1.65" ry="1.15" transform="rotate(-20 8.9 18.1)"/>
+  <ellipse cx="15.1" cy="16.4" rx="1.65" ry="1.15" transform="rotate(-20 15.1 16.4)"/>
+</g>
+</svg></span></span></button>
+          <button type="button" class="cg-cell cg-g has-calendar" data-cell="1-3-4" data-ensemble-session="Rehearsal, 7–9 PM" data-title="Fri 1/1 · Evening · 7–10 PM" data-detail="Available · set in EnsembleSync · Available by default" aria-pressed="false" aria-label="Fri 1/1 · Evening · 7–10 PM. Available · set in EnsembleSync · Available by default"><span class="cg-badge" aria-hidden="true"><span class="cg-calendar-glyph is-music"><svg class="cg-glyph-plain" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.45" stroke-linecap="round" stroke-linejoin="round">
+<rect x="3.4" y="5.4" width="17.2" height="16.1" rx="2.8"/>
+<path d="M8 3v4.8M16 3v4.8M3.4 9.5h17.2"/>
+</svg><svg class="cg-glyph-music" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.45" stroke-linecap="round" stroke-linejoin="round">
+<rect x="3.4" y="5.4" width="17.2" height="16.1" rx="2.8"/>
+<path d="M8 3v4.8M16 3v4.8M3.4 9.5h17.2"/>
+
+<path d="M10.2 17.9v-4.3m6.2 2.6v-4.4" stroke-width="1.2"/>
+<path d="m10.2 13.6 6.2-1.8" stroke-width="1.8"/>
+<g fill="currentColor" stroke="none">
+  <ellipse cx="8.9" cy="18.1" rx="1.65" ry="1.15" transform="rotate(-20 8.9 18.1)"/>
+  <ellipse cx="15.1" cy="16.4" rx="1.65" ry="1.15" transform="rotate(-20 15.1 16.4)"/>
+</g>
+</svg></span></span></button>
+          <button type="button" class="cg-cell cg-r" data-cell="1-3-5"  data-title="Sat 1/2 · Evening · 7–10 PM" data-detail="Unavailable · set in EnsembleSync · Available by default" aria-pressed="false" aria-label="Sat 1/2 · Evening · 7–10 PM. Unavailable · set in EnsembleSync · Available by default"></button>
+          <button type="button" class="cg-cell cg-r" data-cell="1-3-6"  data-title="Sun 1/3 · Evening · 7–10 PM" data-detail="Unavailable · set in EnsembleSync · Available by default" aria-pressed="false" aria-label="Sun 1/3 · Evening · 7–10 PM. Unavailable · set in EnsembleSync · Available by default"></button>
+        </div>
+      </section>
       <p class="cg-feedback" role="status"></p>
     </main>
 
-    <section class="cg-sheet" aria-labelledby="cg-slot-title" hidden>
+    <div class="cg-scrim" hidden></div>
+    <section class="cg-sheet" role="dialog" aria-modal="true" aria-labelledby="cg-slot-title" hidden>
       <div class="cg-sheet-heading">
         <div><h3 id="cg-slot-title">Tue 23 · Early evening</h3><p class="cg-slot-time">5–7 PM</p></div>
         <button type="button" class="cg-close">Close</button>
@@ -245,14 +553,21 @@
       <button type="button" class="cg-save" disabled>Save</button>
       <button type="button" class="cg-reset" hidden></button>
     </section>
-    <footer aria-label="EnsembleSync tabs"><span>Ensembles</span><strong>My Schedule</strong><span>Profile</span></footer>
+
+    <footer class="cg-native-tabs" aria-label="EnsembleSync tabs">
+      <span aria-label="Ensembles"><i class="cg-nav-icon cg-people" aria-hidden="true"></i><span class="cg-nav-label">Ensembles</span></span>
+      <strong aria-current="page"><i class="cg-nav-icon cg-nav-calendar" aria-hidden="true"></i><span class="cg-nav-label">My Schedule</span></strong>
+      <span aria-label="Profile"><i class="cg-nav-icon cg-person" aria-hidden="true"></i><span class="cg-nav-label">Profile</span></span>
+    </footer>
   </article>
 </section>
 </div>
 <script type="module">
-const root = document.getElementById("es-quick-edit-mode-preview");
-const grid = root.querySelector(".cg-grid");
+const root = document.getElementById("es-approved-calendar-preview");
+const grids = [...root.querySelectorAll(".cg-grid")];
+const weekPanels = [...root.querySelectorAll(".cg-week-panel")];
 const sheet = root.querySelector(".cg-sheet");
+const scrim = root.querySelector(".cg-scrim");
 const title = sheet.querySelector("h3");
 const time = sheet.querySelector(".cg-slot-time");
 const context = sheet.querySelector(".cg-context");
@@ -268,10 +583,9 @@ const feedback = root.querySelector(".cg-feedback");
 const choices = [...sheet.querySelectorAll("[data-status]")];
 const mode = root.querySelector(".cg-mode");
 const hint = root.querySelector(".cg-nudge");
-const modeStatus = root.querySelector(".cg-mode-status");
 let editing = false;
 const colors = { Available: "g", Unavailable: "r", Maybe: "y" };
-const slots = new Map([...grid.querySelectorAll("[data-cell]")].map((cell) => {
+const slots = new Map([...root.querySelectorAll("[data-cell]")].map((cell) => {
   const description = cell.dataset.detail;
   return [cell, {
     usual: description.match(/(Available|Unavailable|Maybe) by default/)?.[1] ?? "",
@@ -280,7 +594,7 @@ const slots = new Map([...grid.querySelectorAll("[data-cell]")].map((cell) => {
     legacyRehearsal: cell.dataset.legacyRehearsal ?? "",
     busyAfterMove: cell.dataset.busyAfterMove ?? "",
     moved: false,
-    calendarOverride: false,
+    calendarOverride: cell.dataset.calendarOverride === "true",
     calendar: description.match(/Calendar conflict, ([^·]+)|Busy on Google Calendar, ([^·]+)/)?.slice(1).find(Boolean)?.trim() ?? "",
   }];
 }));
@@ -297,19 +611,18 @@ function showCell(cell) {
   cell.querySelector(".cg-mark")?.remove();
   const manuallyUnavailable = slot.weekly === "Unavailable";
   const badge = cell.querySelector(".cg-badge");
-  if (badge) badge.hidden = manuallyUnavailable;
-  if (status === "Unavailable" && (!slot.calendar || manuallyUnavailable)) {
-    const mark = document.createElement("span");
-    mark.className = "cg-mark";
-    mark.setAttribute("aria-hidden", "true");
-    mark.textContent = "×";
-    cell.prepend(mark);
+  if (badge) {
+    badge.hidden = manuallyUnavailable;
+    const icon = badge.querySelector(".cg-calendar-glyph");
+    if (icon) icon.classList.toggle("is-music", Boolean(
+      (slot.legacyRehearsal && !slot.moved) || (slot.ensembleSession && !slot.calendar)
+    ));
   }
   cell.classList.toggle("has-calendar", Boolean(badge && !badge.hidden));
   const source = slot.weekly ? " · set for this week" : slot.usual && !slot.calendar ? " · usual schedule" : "";
   const conflict = slot.calendar ? " · Calendar busy " + slot.calendar : "";
   const override = slot.calendarOverride ? " · Calendar conflict overridden" : "";
-  const session = slot.ensembleSession ? " · EnsembleSync session: " + slot.ensembleSession : "";
+  const session = slot.ensembleSession ? " · EnsembleSync session: " + slot.ensembleSession : slot.legacyRehearsal ? " · Recognized EnsembleSync rehearsal: " + slot.legacyRehearsal : "";
   cell.setAttribute("aria-label", cell.dataset.title + ". " + (status || "Availability not set") + source + conflict + override + session);
 }
 
@@ -354,14 +667,16 @@ function openSlot(cell) {
   reset.hidden = !slot.weekly;
   reset.textContent = slot.calendarOverride ? "Remove calendar override" : slot.usual ? "Use my usual schedule" : "Clear this week's choice";
   sheet.hidden = false;
+  scrim.hidden = false;
   selectDraft(slot.weekly);
   feedback.textContent = "";
   close.focus({ preventScroll: true });
-  sheet.scrollIntoView({ block: "nearest" });
+
 }
 
 function closeSlot() {
   sheet.hidden = true;
+  scrim.hidden = true;
   currentCell.setAttribute("aria-pressed", "false");
   currentCell.focus({ preventScroll: true });
   currentCell = undefined;
@@ -390,20 +705,44 @@ mode.addEventListener("click", () => {
   }
   mode.textContent = editing ? "Done" : "Quick Edit";
   mode.setAttribute("aria-pressed", String(editing));
-  modeStatus.hidden = !editing;
-  hint.textContent = editing
-    ? "Tap to cycle Available → Unavailable → Default."
-    : "Tap a slot to see its details.";
+  hint.hidden = !editing;
 });
 
-grid.addEventListener("click", (event) => {
-  const cell = event.target.closest("[data-cell]");
-  if (!cell) return;
-  if (editing) cycleSlot(cell);
-  else openSlot(cell);
-});
+for (const grid of grids) {
+  grid.addEventListener("click", (event) => {
+    const cell = event.target.closest("[data-cell]");
+    if (!cell) return;
+    if (editing) cycleSlot(cell);
+    else openSlot(cell);
+  });
+}
+
+for (const [week, panel] of weekPanels.entries()) {
+  panel.addEventListener("click", (event) => {
+    const action = event.target.closest("[data-week-action]")?.dataset.weekAction;
+    if (!action) return;
+    const current = [...panel.querySelectorAll("[data-cell]")];
+    if (action === "copy" && week === 0) {
+      feedback.textContent = "No previous week is included in this preview.";
+      return;
+    }
+    if (currentCell) closeSlot();
+    const previous = action === "copy" ? [...weekPanels[week - 1].querySelectorAll("[data-cell]")] : [];
+    for (const [index, cell] of current.entries()) {
+      const slot = slots.get(cell);
+      if (action === "copy" && !slot.weekly) slot.weekly = slots.get(previous[index]).weekly;
+      if (action === "clear") {
+        slot.weekly = "";
+        slot.calendarOverride = false;
+      }
+      showCell(cell);
+    }
+    feedback.textContent = action === "copy" ? "Copied previous week into slots without a weekly edit." : "Weekly edits cleared.";
+  });
+}
 for (const choice of choices) choice.addEventListener("click", () => selectDraft(choice.dataset.status));
 close.addEventListener("click", closeSlot);
+scrim.addEventListener("click", closeSlot);
 moveButton.addEventListener("click", () => {
   const cell = currentCell;
   const slot = slots.get(cell);
@@ -432,7 +771,19 @@ reset.addEventListener("click", () => {
   closeSlot();
 });
 root.addEventListener("keydown", (event) => {
-  if (event.key === "Escape" && currentCell) closeSlot();
+  if (!currentCell) return;
+  if (event.key === "Escape") closeSlot();
+  if (event.key !== "Tab") return;
+  const controls = [...sheet.querySelectorAll("button")].filter((button) => !button.disabled && button.getClientRects().length);
+  const first = controls[0];
+  const last = controls.at(-1);
+  if (event.shiftKey && document.activeElement === first) {
+    event.preventDefault();
+    last.focus();
+  } else if (!event.shiftKey && document.activeElement === last) {
+    event.preventDefault();
+    first.focus();
+  }
 });
 </script>
 
